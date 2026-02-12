@@ -1,5 +1,5 @@
 from .models import Cart,CartItem
-from .views import _cart_id
+from .views import _cart_id, _get_session_cart
 
 
 
@@ -9,13 +9,12 @@ def counter(request):
         return {}
     else:
         try:
-            cart = Cart.objects.filter(cart_id=_cart_id(request))
-            if request.user.is_authenticated:
-                cart_items = CartItem.objects.all().filter(user=request.user)
-            else:
-                cart_items = CartItem.objects.all().filter(cart=cart[:1])
-            for cart_item in cart_items:
-                cart_count += cart_item.quantity
-        except Cart.DoesNotExist:
+            # Get cart from session (new system)
+            cart = _get_session_cart(request)
+            
+            # Count total quantity from all items in session cart
+            for key, item in cart.items():
+                cart_count += item.get('quantity', 0)
+        except Exception:
             cart_count = 0
     return dict(cart_count=cart_count)

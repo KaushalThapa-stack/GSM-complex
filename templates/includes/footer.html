@@ -2,134 +2,303 @@
 {% load static %}
 
 <!-- ========================= FOOTER ========================= -->
-<footer class="eh-footer-section border-top">
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ----- RESET / BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-	<div class="eh-footer text-white p-5 p-sm-4 p-md-5">
-		<div class="container-fluid">
+        /* ----- 10px HR TAG AT THE VERY TOP (exactly as requested) ----- */
+        .footer-top-hr {
+            width: 100%;
+            height: 10px!important;           /* exactly 10px height */
+            background-color: #ffe600 !important; /* golden yellow – matches your earlier carousel color */
+            border: none;
+            margin: 0;
+            padding: 0;
+            display: block;
+        }
 
-			<div class="row text-center text-md-start">
-				<div class="col-12 col-md-3 mb-4">
-					<img src="{% static 'images/logo2.png' %}" alt="ElectroHub" class="img-fluid mb-3 eh-footer-logo">
+        /* ----- MAIN FOOTER (exact match to image) ----- */
+        .footer-exact {
+            background-color: #000;   /* light grey – matches typical footer bg */
+            width: 100%;
+            padding: 48px 60px 40px;
+            color: #fff;
+        }
 
-					<p>Your trusted partner for premium electronics and wholesale solutions worldwide.</p>
-				</div>
-				<div class="col-12 col-md-3 mb-4">
-					<h5 class="eh-footer-title">Navigation</h5>
-					<p class="mb-2"><a href="{% url 'home' %}" class="eh-footer-link">Home</a></p>
-					<p class="mb-2"><a href="{% url 'store' %}" class="eh-footer-link">Store</a></p>
-					<p class="mb-2"><a href="{% url 'login' %}" class="eh-footer-link">Login</a></p>
-					<p class="mb-2"><a href="{% url 'register' %}" class="eh-footer-link">Register</a></p>
-				</div>
-				<div class="col-12 col-md-3 mb-4">
-					<h5 class="eh-footer-title">Legal</h5>
-					<p class="mb-2"><a href="{% url 'contact' %}" class="eh-footer-link">Contact Us</a></p>
-					<p class="mb-2"><a href="{% url 'about' %}" class="eh-footer-link">About Us</a></p>
-					<p class="mb-2"><a href="{% url 'home' %}#faq" class="eh-footer-link">FAQ</a></p>
-				</div>
-				<div id="footer_connect" class="col-12 col-md-3 mb-4">
+        /* ----- 4-COLUMN GRID (desktop) – exactly like image ----- */
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1.2fr;  /* contact slightly wider */
+            gap: 30px 40px;
+            align-items: start;
+        }
 
-					<h5 class="eh-footer-title">Connect</h5>
-					<div class="eh-footer-social d-flex justify-content-center justify-content-md-start mb-3">
-						<a href="https://www.facebook.com/profile.php?id=100062928775400" class="eh-footer-link me-4"><i class="fab fa-facebook"></i></a>
-						<a href="#" class="eh-footer-link me-4"><i class="fab fa-whatsapp"></i></a>
-						<a href="#" class="eh-footer-link me-4"><i class="far fa-envelope"></i></a>
-					</div>
-					<p class="mb-0">Sudurpachim, Attriya-2</p>
-				</div>
-			</div>
+        /* ----- EACH COLUMN STYLE ----- */
+        .footer-col h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ccba14;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;   /* ABOUT GSM, POLICIES, etc in caps */
+        }
 
-			<hr class="bg-light my-4">
+        .footer-col p, 
+        .footer-col li {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #fff!important;
+            list-style: none;
+        }
 
-			<div class="row">
-				<div class="col-12 text-center">
-					<p class="mb-2">&copy; 2025 ElectroHub. All rights reserved.</p>
-					<p class="mb-0">Designed by <a href="https://websaathy.com/" class="eh-footer-link"><u>Websaathy</u></a></p>
-				</div>
-			</div>
-		</div>
-	</div>
+        .footer-col ul {
+            font-size: 18px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
 
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
 
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #fff!important;
+            font-size: 18px;
+            transition: color 0.2s;
+        }
 
+        .footer-col ul li a:hover {
+            color: #000;
+            text-decoration: underline;
+        }
 
+        /* ----- ABOUT SECTION (first column) ----- */
+        .about-text {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #fff!important;
+        }
 
+        /* ----- SOCIAL ICONS – exactly as image (Facebook, Twitter, YouTube) ----- */
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
 
-<style>
-		/* ========================= FOOTER STYLES ========================= */
-.eh-footer {
-  background-color: #111827;
-  
-  width: 100%;
-}
+        .social-icons a {
+            color: #fff!important;
+            font-size: 25px;
+            transition: color 0.2s;
+            text-decoration: none;
+        }
 
-.eh-footer-title {
-  font-size: 1.25rem;
-  margin-bottom: 1.5rem;
-}
+        .social-icons a:hover {
+            color: #000;
+        }
 
-.eh-footer p,
-.eh-footer-link {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #ffffff;
-  text-decoration: none;
-}
+        /* ----- CONTACT INFO (4th column) – with icons & text ----- */
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
 
-.eh-footer-link:hover {
-  color: #adb5bd;
-}
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 18px;
+            color: #fff!important;
+        }
 
-.eh-footer-social a {
-  font-size: 1.2rem;
-  transition: color 0.2s;
-}
+        .contact-info li i {
+            width: 20px;
+            text-align: center;
+            font-size: 18px;
+            color: #fff!important;
+        }
 
-.eh-footer-social a:hover {
-  color: #adb5bd;
-}
+        /* ----- POWERED BY – inside 4th column (as per image) ----- */
+        .powered-by {
+            font-size: 18px;
+            color: #fff!important;
+            margin-top: 5px;
+            font-weight: 400;
+        }
 
-.eh-footer-logo {
-  max-height: 80px;
-}
+        .powered-by span {
+            font-weight: 700;
+            color: #fff!important;
+        }
 
-/* ========== Responsive ========== */
-@media (max-width: 767.98px) {
-  .eh-footer .col-12 {
-    margin-bottom: 2rem;
-    text-align: center !important;
-  }
-  .eh-footer-title {
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-  }
-  .eh-footer p,
-  .eh-footer-link {
-    font-size: 0.85rem;
-  }
-  .eh-footer-social {
-    justify-content: center !important;
-  }
-  .eh-footer-social a {
-    margin: 0 0.75rem;
-  }
-}
+        /* ===== COPYRIGHT BAR – EXACTLY AS IN YOUR IMAGE ===== */
+        .footer-copyright {
+            background-color: #e6e6e6;   /* slightly darker than footer bg – classic separation */
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+            color: #333;
+            font-size: 18px;
+            border-top: 1px solid #ccc;   /* subtle separation */
+        }
 
-@media (max-width: 575.98px) {
-  .eh-footer {
-    padding: 2rem 1rem !important;
-  }
-  .eh-footer .container {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-  }
-  .eh-footer p,
-  .eh-footer-link {
-    font-size: 0.8rem;
-  }
-}
+        .copyright-text {
+            font-weight: 500;
+        }
 
-	</style>
-</footer>
+        .powered-bottom {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .powered-bottom span {
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* ----- RESPONSIVE: MOBILE (≤768px) – stack columns, copyright column adapts ----- */
+        @media screen and (max-width: 768px) {
+            .footer-exact {
+                padding: 40px 24px 36px;
+            }
+
+            .footer-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            .footer-col {
+                width: 100%;
+            }
+
+            .footer-col h3 {
+                margin-bottom: 16px;
+                font-size: 17px;
+            }
+
+            .social-icons {
+                gap: 24px;
+            }
+
+            .contact-info li {
+                margin-bottom: 12px;
+            }
+
+            /* ----- copyright mobile: stack vertically, center text ----- */
+            .footer-copyright {
+                padding: 20px 24px;
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .powered-bottom {
+                justify-content: center;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .footer-exact {
+                padding: 32px 20px 28px;
+            }
+            .footer-copyright {
+                padding: 18px 20px;
+                font-size: 14px;
+            }
+        }
+
+        /* remove default hr styling */
+        hr {
+            display: none;
+        }
+        .footer-top-hr {
+            display: block;  /* our custom 10px hr */
+        }
+    </style>
+
+    <!-- ===== 10px HR TAG AT THE VERY TOP – HEIGHT 10px, GOLDEN YELLOW ===== -->
+  <hr class="footer-top-hr">
+
+  <footer class="footer-exact">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <div class="footer-grid">
+        
+        <!-- COLUMN 1 – ABOUT GSM -->
+        <div class="footer-col">
+            <h3>ABOUT GSM</h3>
+            <div class="about-text">
+                GSM Complex is a men’s clothing store in Attariya, Kailali, offering quality multibrand fashion for young men.
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Toktok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <!-- COLUMN 2 – POLICIES -->
+        <div class="footer-col">
+            <h3>POLICIES</h3>
+            <ul>
+                <li><a href="#">Terms and Condition</a></li>
+                <li><a href="#">Policies</a></li>
+                <li><a href="#">FAQs</a></li>
+            </ul>
+        </div>
+
+        <!-- COLUMN 3 – QUICK LINKS -->
+        <div class="footer-col">
+            <h3>QUICK LINKS</h3>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'shop' }">Shop</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="">Brands</a></li>
+            </ul>
+        </div>
+
+        <!-- COLUMN 4 – CONTACT INFO (with icons, and POWERED BY inside) -->
+        <div class="footer-col">
+            <h3>CONTACT INFO</h3>
+            <ul class="contact-info">
+                <li><i class="fas fa-phone-alt"></i> +977 986-8411235</li>
+                <li><i class="fas fa-envelope"></i> ryankhadka12345@gmail.com</li>
+                <li><i class="fas fa-map-marker-alt"></i> Attariya, Kailali</li>
+            </ul>
+            <div class="powered-by">
+                Powered By: <span>GSM</span>
+            </div>
+        </div>
+    </div>
+  </footer>
+
+<!-- ===== COPYRIGHT BAR – EXACTLY AS SHOWN IN YOUR IMAGE ===== -->
+<div class="footer-copyright">
+    <div class="copyright-text">
+        Copyright @2026 GSM Online Mart | All Rights Reserved.
+    </div>
+    <div class="powered-bottom">
+        Powered By: <img src="{% static 'images/gsmlogo.jpg' %}" alt="logo" width="50px" height="50px">
+    </div>
+</div>
 <!-- ========================= FOOTER END // ========================= -->

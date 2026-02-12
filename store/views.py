@@ -1,5 +1,6 @@
 
 from django.shortcuts import get_object_or_404, render, redirect
+from django.conf import settings
 from django.http import JsonResponse
 
 from category.models import Category, ChildCategory, ParentCategory
@@ -27,6 +28,7 @@ def store(request, parent_slug=None, child_slug=None, slug=None):
     brand = None
     child_categories_list = []
     brands_list = []
+    sort_by = 'latest'
     
     # Get all available brands
     brands_list = Brand.objects.all().order_by('name')
@@ -92,8 +94,17 @@ def store(request, parent_slug=None, child_slug=None, slug=None):
             except Brand.DoesNotExist:
                 brand = None
     
+    # Handle sorting
+    sort_by = request.GET.get('sort_by', 'latest')
+    if sort_by == 'price_low':
+        products = products.order_by('price')
+    elif sort_by == 'price_high':
+        products = products.order_by('-price')
+    else:  # latest
+        products = products.order_by('-created_date')
+    
     # Pagination - 8 products per page
-    paginator = Paginator(products.order_by('-created_date'), 8)
+    paginator = Paginator(products, 8)
     page = request.GET.get('page')
     paged_products = paginator.get_page(page)
     product_count = products.count()
@@ -107,6 +118,7 @@ def store(request, parent_slug=None, child_slug=None, slug=None):
         'brands': brands_list,
         'selected_brand': brand,
         'parent_slug': parent_slug,
+        'sort_by': sort_by,
     }
     
     return render(request, 'store/store.html', context)
@@ -152,29 +164,63 @@ def product_detail(request, parent_slug, product_slug):
         'orderproduct': orderproduct,
         'reviews': reviews,
         'random_products': random_products,
+        'OWNER_PHONE': getattr(settings, 'OWNER_PHONE', '9779848421050'),
     }
     
     return render(request, 'store/product_detail.html', context)
 
 
 def search(request):
-    """Search products"""
-    products = Product.objects.filter(is_available=True)
+    """Search products by name, description, child category, and brand"""
+    products = Product.objects.none()  # Start with empty queryset
     product_count = 0
+    keyword = ''
+    brand = None
+    brands_list = Brand.objects.all().order_by('name')
+    sort_by = 'latest'
     
+    # Only search if keyword is provided
     if 'keyword' in request.GET:
-        keyword = request.GET['keyword']
+        keyword = request.GET['keyword'].strip()
         if keyword:
-            products = products.filter(
+            # Filter available products by keyword
+            products = Product.objects.filter(
+                is_available=True
+            ).filter(
                 Q(discription__icontains=keyword) |
                 Q(product_name__icontains=keyword) |
-                Q(child_category__name__icontains=keyword)
+                Q(child_category__name__icontains=keyword) |
+                Q(brand__name__icontains=keyword)
             )
             product_count = products.count()
     
+    # Handle brand filter
+    brand_id = request.GET.get('brand')
+    if brand_id:
+        try:
+            brand = Brand.objects.get(id=brand_id)
+            products = products.filter(brand=brand)
+            product_count = products.count()
+        except Brand.DoesNotExist:
+            brand = None
+    
+    # Handle sorting
+    sort_by = request.GET.get('sort_by', 'latest')
+    if sort_by == 'price_low':
+        products = products.order_by('price')
+    elif sort_by == 'price_high':
+        products = products.order_by('-price')
+    else:  # latest
+        products = products.order_by('-created_date')
+    
+    # Pagination - 8 products per page
+    paginator = Paginator(products, 8)
+    page = request.GET.get('page')
+    paged_products = paginator.get_page(page)
+    
     # Create product_ratings dictionary
     product_ratings = {}
-    for product in products:
+    for product in paged_products:
         reviews = ReviewRating.objects.filter(product=product, status=True)
         if reviews.exists():
             avg_rating = reviews.aggregate(Avg('rating'))['rating__avg']
@@ -185,9 +231,13 @@ def search(request):
             }
     
     context = {
-        'products': products,
+        'products': paged_products,
         'product_count': product_count,
         'product_ratings': product_ratings,
+        'keyword': keyword,
+        'brands': brands_list,
+        'selected_brand': brand,
+        'sort_by': sort_by,
     }
     return render(request, 'store/store.html', context)
 

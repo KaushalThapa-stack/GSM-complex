@@ -195,3 +195,6 @@ EMAIL_PORT = 587
 EMAIL_HOST_USER = 'websaathy@gmail.com'  # To be updated by client
 EMAIL_HOST_PASSWORD = 'hwnkmuqodualvwdh'   # To be updated by client
 EMAIL_USE_TLS = True
+
+# WhatsApp owner phone (international format, no + or dashes)
+OWNER_PHONE = config('OWNER_PHONE', default='9779848421050')

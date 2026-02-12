@@ -7,330 +7,727 @@
 
 
 <!-- ========================= SECTION MAIN ========================= -->
-<style>
-/* Keep transitions smooth without any background showing */
-#carouselExampleIndicators { overflow: hidden; }
-#carouselExampleIndicators .carousel-item { min-height: 320px; }
-#carouselExampleIndicators .carousel-item img {
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  display: block;
-}
-@media (max-width: 768px) {
-  #carouselExampleIndicators .carousel-item img { height: 260px; }
-}
-</style>
-<section class="section-intro ">
+<section>
 
-<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-  <ol class="carousel-indicators">
-    {% for img in slider_images %}
-      <li data-target="#carouselExampleIndicators" data-slide-to="{{ forloop.counter0 }}" 
-          class="{% if forloop.first %}active{% endif %}"></li>
-    {% endfor %}
-  </ol>
+  
+    <style>
 
-  <div class="carousel-inner">
-    {% for img in slider_images %}
-      <div class="carousel-item {% if forloop.first %}active{% endif %}">
-        <img class="d-block w-100" src="{{ img.image.url }}" alt="{{ img.title }}">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* Custom Buttons */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 40px !important;
+            height: 50px !important;
+            top: 50% !important;
+            transform: translateY(-50%);
+            background: rgba(246, 214, 69, 0.7)!important;
+            border-radius: 10px;
+            opacity: 1 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+            text-decoration: none !important;
+        }
+
+        .carousel-control-prev {
+            left: 20px !important;
+        }
+
+        .carousel-control-next {
+            right: 20px !important;
+        }
+
+        .arrow {
+            font-size: 30px;
+            color: white;
+        }
+
+        /* Fade Animation Fix */
+        .carousel-fade .carousel-item {
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .carousel-fade .carousel-item.active {
+            opacity: 1;
+        }
+
+            @media (max-width: 576px) 
+              {
+                .carousel-control-prev,
+                .carousel-control-next {
+                    width: 25px !important;
+                    height: 35px !important;
+                }
+                .arrow {
+                    font-size: 20px!important;
+                }
+              }
+
+    </style>
+
+  <div id="carouselExample" class="carousel slide carousel-fade" data-ride="carousel">
+
+      <!-- Indicators -->
+      <ol class="carousel-indicators">
+          {% for img in slider_images %}
+              <li data-target="#carouselExample" data-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %}active{% endif %}"></li>
+          {% endfor %}
+      </ol>
+
+      <!-- Slides -->
+      <div class="carousel-inner">
+          {% for img in slider_images %}
+              <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                  <img src="{{ img.image.url }}" alt="{{ img.title }}" class="d-block w-100">
+              </div>
+          {% endfor %}
       </div>
-    {% endfor %}
+
+      <!-- Controls -->
+      <a class="carousel-control-prev" href="#carouselExample" role="button" data-slide="prev">
+          <span class="arrow">&#10094;</span>
+      </a>
+
+      <a class="carousel-control-next" href="#carouselExample" role="button" data-slide="next">
+          <span class="arrow">&#10095;</span>
+      </a>
+
   </div>
 
-  <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="sr-only">Previous</span>
-  </a>
-  <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="sr-only">Next</span>
-  </a>
-</div>
 
+  <!-- jQuery (required for Bootstrap 4) -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
+  <!-- Bootstrap 4 JS -->
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
+  <script>
+      $('.carousel').carousel();
+  </script>
 </section>
 <!-- ========================= SECTION MAIN END// ========================= -->
 
-<!-- ========================= SECTION  ========================= -->
-<section class="section-name padding-y-sm">
-<div class="container">
 
-<header class="section-heading">
-<h3 class="text-center mb-lg-5" style="font-size: 2.5rem; font-weight: bold;">Popular products</h3>
 
-</header><!-- sect-heading -->
-
-<div class="row justify-content-center">
-  {% for product in products %}
-      <div class="card">
-        <!-- <div class="badge">HOT SALE</div> -->
-        <div class="tilt">
-          <div class="img">
-            <a href="{{ product.get_url }}" class="img-wrap">
-              <img src="{{ product.image1.url }}">
-            </a>
-          </div>
-        </div>
-        <div class="info">
-          <h2 class="title"><a href="{{ product.get_url }}" class="title">{{ product.product_name|slice:":15"}}…</a></h2>
-          <p class="desc">{{ product.product_name|slice:":30" }}{% if product.product_name|length > 30 %}...{% endif %}</p>
-          <div class="feats">
-            {% if product.feature1 %}
-            <span class="feat">{{ product.feature1 }}</span>
-            {% endif %}
-            {% if product.feature2 %}
-            <span class="feat">{{ product.feature2 }}</span>
-            {% endif %}
-            {% if product.feature3 %}
-            <span class="feat">{{ product.feature3 }}</span>
-            {% endif %}
-          </div>
-          <div class="bottom">
-            <div class="price">
-              {% if product.old_price %}
-              <span class="old">Rs. {{ product.old_price }}</span>
-              {% endif %}
-              <span class="new">Rs. {{ product.price }}</span>
-            </div>
-            <a href="{{ product.get_url }}" class="btnn">
-              <span>View Product</span>
-              <svg class="icon" width="20" height="20" viewBox="0 -960 960 960" fill="#e3e3e3" xmlns="http://www.w3.org/2000/svg">
-                <path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/>
-              </svg>
-            </a>
-          </div>
-          <div class="stock">
-            {% if product.stock <= 0 %}
-              <p class="text-danger">Out of Stock</p>
-            {% else %}
-              <p>In Stock</p>
-            {% endif %}
-            	<div class="text-center" >
-              <div class="rating-star mb-3">
-                  <!-- 1 star -->
-                  <i class="fa fa-star{% if product.averageReview < 0.5%}-o {% elif product.averageReview >= 0.5 and product.averageReview < 1 %}-half-o {% endif %}" aria-hidden="true"></i>
-                  <!-- 2 star -->
-                  <i class="fa fa-star{% if product.averageReview < 1.5%}-o {% elif product.averageReview >= 1.5 and product.averageReview < 2 %}-half-o {% endif %}" aria-hidden="true"></i>
-                  <!-- 3 star -->
-                  <i class="fa fa-star{% if product.averageReview < 2.5%}-o {% elif product.averageReview >= 2.5 and product.averageReview < 3 %}-half-o {% endif %}" aria-hidden="true"></i>
-                  <!-- 4 star -->
-                  <i class="fa fa-star{% if product.averageReview < 3.5%}-o {% elif product.averageReview >= 3.5 and product.averageReview < 4 %}-half-o {% endif %}" aria-hidden="true"></i>
-                  <!-- 5 star -->
-                  <i class="fa fa-star{% if product.averageReview < 4.5%}-o {% elif product.averageReview >= 4.5 and product.averageReview < 5 %}-half-o {% endif %}" aria-hidden="true"></i>
-              </div>
-
-              </div>
-          </div>
-        </div>
-
-      </div> <!-- card.// -->
-  {% endfor %}
-</div> <!-- row.// -->
+<!-- ========================= SECTION// ========================= -->
 
 
 
-<div class="d-flex justify-content-center">
-  <a href="{% url 'store' %}" class="btn btn-outline-primary btn-center p-3">View All Products</a>
+<section>
+
+<style>
+    /* ----- YOUR DESKTOP STYLE (unchanged) ----- */
+    .hr-after-slider200 {
+        width: 100%;
+        height: 70px;
+        background-color: #ccba14;
+        display: flex;
+        justify-content: space-evenly !important;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        box-sizing: border-box;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        justify-content: space-around;
+    }
+
+    /* kill paragraph margins globally */
+    p, .hr-after-slider200 p {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* ========== MOBILE – COMPACT HEIGHT, SMALLER ICONS & TEXT ========= */
+    @media (max-width: 576px) {
+        .hr-after-slider200 {
+            height: auto;
+            padding: 0;              
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly !important; 
+            align-items: stretch;    
+            position: relative;
+        }
+
+        /* ----- CELLS: 2 columns, slim padding = lower height ----- */
+        .hr-after-slider200 > div {
+            width: 50%;              
+            flex: 0 0 auto;
+            display: flex !important;
+            flex-direction: row !important;   
+            align-items: center !important;
+            justify-content: flex-start !important; 
+            gap: 8px;               /* reduced gap between icon & text */
+            margin: 0 !important;
+            padding: 8px 10px !important;  /* 🔽 VERTICAL PADDING REDUCED – lowers cell height */
+            box-sizing: border-box;
+            position: relative;
+            flex-wrap: nowrap !important;       
+        }
+
+        /* ----- SMALLER TEXT SIZE (13px) – reduces height further ----- */
+        .hr-after-slider200 > div p {
+            font-size: 13px !important;      /* was 14/15px – now compact */
+            font-weight: 700 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            white-space: nowrap !important;     
+            line-height: 1.1;                /* tighter line-height */
+            margin: 0 !important;
+            display: inline-block;
+            letter-spacing: 0.2px;           /* subtle, keeps readability */
+        }
+
+        /* ----- SMALLER IMAGES – significantly reduces row height ----- */
+        .hr-after-slider200 > div img {
+            max-width: none !important;
+            max-height: none !important;
+            width: auto !important;
+            height: auto !important;
+            flex-shrink: 0;           
+        }
+
+        /* FAST DELIVERY – truck reduced from 60px → 42px (lowers height) */
+        .hr-after-slider200 > div:nth-child(1) img {
+            width: 42px !important;      /* 🔽 was 60px – now compact */
+            height: 42px !important;
+        }
+
+        /* ALL OTHER ICONS (authentic, premium, easy) 50px → 38px */
+        .hr-after-slider200 > div img[alt="hell"] {
+            width: 38px !important;      /* 🔽 was 50px – noticeably smaller */
+            height: 38px !important;
+        }
+
+        /* ----- HR LINES – thinner, still with edge gap (20px) ----- */
+        .hr-after-slider200::after {
+            content: '';
+            display: block;
+            width: calc(100% - 40px);  
+            height: 1.8px;              /* slightly thinner, still visible */
+            background-color: rgba(0, 0, 0, 0.25);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* VERTICAL HR – height adjusted to new cell padding (gap top/bottom 16px) */
+        .hr-after-slider200 > div:nth-child(1)::after,
+        .hr-after-slider200 > div:nth-child(3)::after {
+            content: '';
+            display: block;
+            width: 1.8px;
+            height: calc(100% - 32px);   /* 16px top + 16px bottom gap */
+            background-color: rgba(0, 0, 0, 0.25);
+            position: absolute;
+            right: -1px;              
+            top: 16px;                 /* aligns with reduced padding */
+            border: none;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* hide vertical HR on even columns */
+        .hr-after-slider200 > div:nth-child(2)::after,
+        .hr-after-slider200 > div:nth-child(4)::after {
+            display: none !important;
+        }
+    }
+
+    /* tablet – no HR, normal spacing */
+    @media (min-width: 577px) and (max-width: 768px) {
+        .hr-after-slider200 {
+            height: auto;
+            padding: 12px;
+            gap: 16px;
+        }
+        .hr-after-slider200::after,
+        .hr-after-slider200 > div::after {
+            display: none !important;
+        }
+        .hr-after-slider200 > div p {
+            white-space: normal;
+        }
+        /* tablet image sizes – keep original? but we respect inline style */
+        .hr-after-slider200 > div:nth-child(1) img {
+            width: 60px !important;
+            height: 60px !important;
+        }
+        .hr-after-slider200 > div img[alt="hell"] {
+            width: 50px !important;
+            height: 50px !important;
+        }
+    }
+
+    /* DESKTOP (≥769px) – original horizontal bar, big images */
+    @media (min-width: 769px) {
+        .hr-after-slider200 {
+            height: 60px;
+            flex-wrap: nowrap;
+            justify-content: space-evenly !important;
+            padding: 0 12px;
+        }
+        .hr-after-slider200 > div {
+            width: auto;
+            flex: initial;
+            display: flex !important;
+            align-items: center;
+            gap: 15px;
+            justify-content: space-around;
+        }
+        .hr-after-slider200 > div:nth-child(1) img {
+            width: 60px !important;
+            height: 60px !important;
+        }
+        .hr-after-slider200 > div img[alt="hell"] {
+            width: 50px !important;
+            height: 50px !important;
+        }
+        .hr-after-slider200 > div p {
+            white-space: normal;
+            font-size: 15px !important;
+        }
+        .hr-after-slider200::after,
+        .hr-after-slider200 > div::after {
+            display: none !important;
+        }
+    }
+
+    /* Bootstrap column reset – no interference */
+    .row, .col-6, .col-md-auto {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+</style>
+
+<!-- ========== YOUR EXACT HTML – inline styles preserved ========= -->
+<div class="hr-after-slider200" >
+    <!-- Fast block – truck now 42x42 on mobile, 60x60 desktop (via @media) -->
+    <div style="display: flex; align-items: center; gap: 15px; justify-content: space-around;">
+        <img src="{% static 'images/delivery-truck.png' %}" alt="hell" style="width: 60px; height: 60px;">
+        <p style="font-size: 15px; font-weight: 700; font-family: Arial, Helvetica, sans-serif;">Fast Delivery</p> 
+    </div>
+    <!-- Authentic block – icons 38x38 mobile, 50x50 desktop -->
+    <div style="display: flex; align-items: center; gap: 15px; justify-content: space-around;">
+        <img src="{% static 'images/authenticity.png' %}" alt="hell" style="width: 50px; height: 50px;">
+        <p style="font-size: 15px; font-weight: 700; font-family: Arial, Helvetica, sans-serif;">Athentic Product</p>
+    </div>
+    <!-- Premium block -->
+    <div style="display: flex; align-items: center; gap: 15px; justify-content: space-around;">
+        <img src="{% static 'images/brand.png' %}" alt="hell" style="width: 50px; height: 50px;">
+        <p style="font-size: 15px; font-weight: 700; font-family: Arial, Helvetica, sans-serif;">Premium Brands</p>
+    </div>
+    <!-- Easy block -->
+    <div style="display: flex; align-items: center; gap: 15px; justify-content: space-around;">
+        <img src="{% static 'images/easy-to-use.png' %}" alt="hell" style="width: 50px; height: 50px;">
+        <p style="font-size: 15px; font-weight: 700; font-family: Arial, Helvetica, sans-serif;">Easy Order</p>
+    </div>
 </div>
 
-<div id="faq" class="container my-5" style="margin-top: 80px;">
-
-
-  <h2 class="faq-heading text-center fw-bold mb-4">Frequently Asked Questions(FAQ)</h2>
-
-  <div class="accordion" id="faqAccordion">
-    
-    <!-- Question 1 -->
-    <div class="accordion-item mb-3 p-2">
-      <h2 class="accordion-header" id="headingOne">
-        <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapseOne">
-          What are your shipping options and delivery times?
-        </button>
-      </h2>
-      <div id="collapseOne" class="collapse" data-parent="#faqAccordion">
-        <div class="accordion-body">
-          We offer three options:
-          <ul>
-            <li><strong>Standard Shipping:</strong> 5–7 business days</li>
-            <li><strong>Expedited Shipping:</strong> 2–3 business days</li>
-            <li><strong>Overnight Shipping:</strong> Next business day delivery</li>
-          </ul>
-          Delivery times may vary based on location and courier availability.
-        </div>
-      </div>
-    </div>
-
-    <!-- Question 2 -->
-    <div class="accordion-item mb-3 p-2">
-      <h2 class="accordion-header" id="headingTwo">
-        <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo">
-          What is your return and refund policy?
-        </button>
-      </h2>
-      <div id="collapseTwo" class="collapse" data-parent="#faqAccordion">
-        <div class="accordion-body">
-          You can return any unused product in its original packaging within 30 days for a full refund or exchange.  
-          Refunds are processed within 5–7 business days after we receive your return.
-        </div>
-      </div>
-    </div>
-
-    <!-- Question 3 -->
-    <div class="accordion-item mb-3 p-2">
-      <h2 class="accordion-header" id="headingThree">
-        <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapseThree">
-          Do you offer wholesale pricing for bulk orders?
-        </button>
-      </h2>
-      <div id="collapseThree" class="collapse" data-parent="#faqAccordion">
-        <div class="accordion-body">
-          Yes! We offer competitive wholesale pricing for orders above 50 units.  
-          Contact our sales team at <a href="mailto:sales@example.com">sales@example.com</a> for a custom quote.
-        </div>
-      </div>
-    </div>
-
-    <!-- Question 4 -->
-    <div class="accordion-item mb-3 p-2">
-      <h2 class="accordion-header" id="headingFour">
-        <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapseFour">
-          Do you ship internationally?
-        </button>
-      </h2>
-      <div id="collapseFour" class="collapse" data-parent="#faqAccordion">
-        <div class="accordion-body">
-          Yes, we ship to over 50 countries. International delivery usually takes 7–14 business days, depending on customs clearance and local courier services.
-        </div>
-      </div>
-    </div>
-
-    <!-- Question 5 -->
-    <div class="accordion-item mb-3 p-2">
-      <h2 class="accordion-header" id="headingFive">
-        <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapseFive">
-          How can I track my order?
-        </button>
-      </h2>
-      <div id="collapseFive" class="collapse" data-parent="#faqAccordion">
-        <div class="accordion-body">
-          Once your order has shipped, you’ll receive a tracking link via email.  
-          You can also log in to your account to check the real-time status of your order.
-        </div>
-      </div>
-    </div>
-
-    <!-- Question 6 -->
-    <div class="accordion-item mb-3 p-2">
-      <h2 class="accordion-header" id="headingSix">
-        <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapseSix">
-          What payment methods do you accept?
-        </button>
-      </h2>
-      <div id="collapseSix" class="collapse" data-parent="#faqAccordion">
-        <div class="accordion-body">
-          We accept:
-          <ul>
-            <li>Credit/Debit Cards (Visa, Mastercard, Amex)</li>
-            <li>PayPal</li>
-            <li>Bank Transfers</li>
-            <li>Apple Pay & Google Pay</li>
-          </ul>
-          All payments are processed securely with encryption.
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-
-
-
-
-
-</div><!-- container // -->
 </section>
+
+
+
+<!-- ========================= SECTION MAIN END// ========================= -->
+
+
+
+<!-- ========================= SECTION  ========================= -->
+ 
+<section class="section-name" style="background-color: #000;">
+
+<style>
+  .custom-underline {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family:  sans-serif;
+    text-align: center;
+    position: relative; /* Required for the pseudo-element position */
+    display: inline-block; /* Ensures the underline stays with the text */
+    margin-bottom: 3rem; /* Same as mb-lg-5 */
+  }
+
+.custom-underline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* Centers the line */
+  bottom: -15px; /* Adjust gap between text and line */
+  height: 10px; /* Thickness */
+  width: 40%; /* Makes the underline shorter than the text */
+  background-color: #bba503; /* Yellow color from your image */
+}
+
+  @media (max-width: 976px) {
+    .custom-underline {
+      font-size: 2rem; /* Smaller text on mobile */
+      margin-bottom: 2rem; /* Adjust spacing for smaller text */
+    }
+    .custom-underline::after {
+      width: 50%; /* Slightly wider underline on mobile for better visibility */
+      bottom: -10px; /* Adjust gap for smaller text */
+    }
+  }
+
+</style>
+
+<header class="section-heading"  style="text-align: center;"  >
+<h3 class="custom-underline text-center mb-lg-5" style="color: #fff;">Most Popular</h3>
+
+</header>
+
+    <div class="card-collection">
+        {% for product in products %}
+            <div class="product-card">
+                
+                <div class="product-image">
+                    <a href="{{ product.get_url }}">
+                        <img src="{{ product.get_image_url }}">
+                    </a>
+                </div>
+                
+                
+                <div class="product-details">
+                        <div class="rating-star mb-3">
+                            
+                            <i class="fa fa-star{% if product.averageReview < 0.5%}-o {% elif product.averageReview >= 0.5 and product.averageReview < 1 %}-half-o {% endif %}" aria-hidden="true"></i>
+                            
+                            <i class="fa fa-star{% if product.averageReview < 1.5%}-o {% elif product.averageReview >= 1.5 and product.averageReview < 2 %}-half-o {% endif %}" aria-hidden="true"></i>
+                            
+                            <i class="fa fa-star{% if product.averageReview < 2.5%}-o {% elif product.averageReview >= 2.5 and product.averageReview < 3 %}-half-o {% endif %}" aria-hidden="true"></i>
+                            
+                            <i class="fa fa-star{% if product.averageReview < 3.5%}-o {% elif product.averageReview >= 3.5 and product.averageReview < 4 %}-half-o {% endif %}" aria-hidden="true"></i>
+                            
+                            <i class="fa fa-star{% if product.averageReview < 4.5%}-o {% elif product.averageReview >= 4.5 and product.averageReview < 5 %}-half-o {% endif %}" aria-hidden="true"></i>
+                        </div>
+
+                    
+                    <div class="product-title">
+                        <span class="title-line1"><a href="{{ product.get_url }}">{{ product.product_name|slice:":20"}}…</a></span>
+                        <span class="title-line2">Jacket</span>
+                    </div>
+
+                    <div class="stock-status">
+                        {% if product.stock <= 0 %}
+                            <p class="text-danger">Out of Stock</p>
+                        {% else %}
+                            <p>In Stock</p>
+                        {% endif %}
+
+                    </div>
+                    <div class="price-container">
+                        
+                        <span class="price-item">Rs.{{ product.price }}</span>
+                        {% if product.old_price %}
+                        <span class="price-item old">Rs.{{ product.old_price }}</span>
+                        {% endif %}
+                    </div>
+                    <a href="{{ product.get_url }}" style="width: 100%; display: flex; justify-content: center; text-decoration: none;">
+                        <button class="order-btn">VIEW NOW</button>
+                    </a>
+                </div>
+            </div>
+
+        {% endfor %}
+        
+    </div>
+
+
+
+<div class=" text-center mt-5 mb-5">
+  <a href="{% url 'store' %}" class="btn btn-outline-light btn-center p-3">View All Products</a>
+</div>
+
+
+
+
+
+
+</section> 
 <!-- ========================= SECTION  END// ========================= -->
 
 
 
-<style>
+    <style>
+
+        /* body {
+            background: #000000 !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            width: 100%;
+        } */
+
+        .section-name{
+            background: #000000 !important;
+            justify-content: center !important;
+            align-items: center!important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            width: 100%;
+
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+            margin-top: 55px;
+        }
+        /* card grid - left aligned */
+        .card-collection {
+            max-width: 1500px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* center cards in the container */
+            align-items: stretch;
+            gap: 1rem;
+            margin: 0 auto;
+        }
+
+        /* INDIVIDUAL CARD - completely restructured */
+        .product-card {
+            background: black;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            width: 360px;
+            
+            /* CRITICAL: card itself has NO padding */
+            padding: 0;
+            
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            
+            transition: all 0.2s ease;
+            position: relative;
+            border: 1px solid #a7a7a7; /* MOVED BORDER HERE to card instead of details */
+            will-change: transform;
+            overflow: hidden; /* keeps border radius clean with image */
+        }
+
+        /* Hover effect - white border */
+        /* .product-card:hover {
+            border: 2px solid #ffffff;
+            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.1);
+        } */
+
+        /* --- IMAGE DIV - NO PADDING, edge to edge --- */
+        .product-image {
+            background-color: #ffb83b;
+            width: 100%;
+            line-height: 0; /* removes any extra space */
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            border-radius: 18px 18px 0 0; /* rounded only top corners, matches card */
+        }
+
+        /* --- DETAILS CONTAINER - has padding left, right, bottom ONLY --- */
+        .product-details {
+            background-color: #000;
+            width: 100%;
+            padding: 1.5rem 1.5rem 1.5rem 1.5rem;  /* left, right, bottom padding */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            border: 1px solid #a7a7a7;
+        }
+
+        /* ★★★★★ star rating */
+        .star-rating {
+            font-size: 1.4rem;
+            letter-spacing: 6px;
+            color: #ffb83b;
+            margin-bottom: 0.7rem;
+            line-height: 1;
+            text-align: left;
+            width: 100%;
+        }
+
+        /* product title - EXACT casing */
+        .product-title {
+            font-weight: 700;
+            font-size: 1.6rem;
+            line-height: 1.1;
+            color: #0e1c2c;
+            margin-bottom: 0.4rem;
+            text-transform: none;
+            letter-spacing: 0.3px;
+            word-break: break-word;
+            text-align: left;
+            width: 100%;
+        }
+
+        .title-line1 a {
+            text-decoration: none;
+            display: block;
+            font-size: 2rem;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .title-line2 {
+            display: block;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #fff;
+            margin-top: 8px;
+        }
+
+        /* stock status */
+        .stock-status {
+            font-weight: 500;
+            color: #1de14e;
+            font-size: 1rem;
+            letter-spacing: 0.2px;
+            margin: 0.6rem 0 0.9rem;
+            text-transform: none;
+            border-bottom: 2px solid #e4e9f0;
+            padding-bottom: 0.9rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        /* price container */
+        .price-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .price-item {
+            /* background: #6b6b6b;
+            padding: 0.35rem 1rem;
+            border-radius: 40px; */
+            font-weight: 700;
+            color: #ffb83b;
+            font-size: 1.25rem;
+            letter-spacing: 0.2px;
+            /* border: 1px solid #e2e8f0; */
+        }
+        .price-item.old {
+            color: #888;
+            text-decoration: line-through;
+            font-size: 1.25rem;
+        }
+        /* ORDER NOW button - hidden by default */
 
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center; /* center cards in the row */
-  gap: 20px; /* spacing between cards */
-}
+         a .order-btn {
+            align-items: center!important;
+            background: #e0c111;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            padding: 0.8rem 7rem;
+            border-radius: 5px;
+            border: none;
+            width: fit-content;
+            margin: 0.8rem auto 0.2rem auto!important;  /* THIS centers it */
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+        }
 
-.card {
-  flex: 0 0 calc(33.333% - 20px); /* 3 cards per row, accounting for gap */
-  max-width: 360px; /* optional: keeps your card design tidy */
-  margin: 0; /* remove auto centering, handled by flex */
-}
+        /* FULLY RESPONSIVE */
+        @media (max-width: 850px) {
 
-@media (max-width:992px) {
-  .card {
-    flex: 0 0 calc(50% - 20px); /* 2 cards per row on medium screens */
-    width: 90%;
-  }
-}
+            a .order-btn{
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                padding: 0.8rem 6rem;
+            }
+            .card-collection {
+                justify-content: center;
+            }
+            .product-card {
+                width: 390px;
+            }
+            .product-details {
+                padding: 1.4rem 1.4rem 1.6rem 1.4rem;
+            }
+        }
 
-@media (max-width:576px) {
-  .card {
-    flex: 0 0 90%; /* 1 card per row on small screens */
-    width: 90%;
-  }
-}
+        @media (max-width: 550px) {
 
+            a .order-btn{
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                padding: 0.8rem 5rem;
+            }
 
-.card {
-  width: 100%; /* let Bootstrap column control width */
-  max-width: 360px; /* optional, keeps your design tidy */
-  background: black;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0,0,0,.1);
-  transition: .3s;
-  font-family: 'Segoe UI', sans-serif;
-  margin: 20px auto; /* keeps vertical spacing */
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-}
+            .card-collection {
+                justify-content: center;
+            }
+            .product-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            .product-details {
+                padding: 1.3rem 1.3rem 1.5rem 1.3rem;
+            }
+            .title-line1, .title-line2 {
+                font-size: 1.5rem;
+            }
+            .product-image img {
+                height: 240px;
+            }
+        }
 
-.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.15)}
-.badge{position:absolute;top:10px;right:10px;background: linear-gradient(to right,  rgba(169,3,41,1) 0%,rgba(196,72,72,1) 44%,rgba(170,34,56,1) 100%);color:#fff;padding:5px 10px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:10}
-.tilt{overflow:hidden}
-.img{height:200px;overflow:hidden}
-.img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .img img{transform:scale(1.05)}
-.info{padding:20px; background-color: transparent !important;}
-.cat{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#71717A;margin-bottom:5px}
-.title{font-size:18px;font-weight:700;color:#18181B;margin:0 0 10px;letter-spacing:-.5px}
-.title a{text-decoration:none;color:#18181B}
-.desc{font-size:13px;color:#52525B;line-height:1.4;margin-bottom:12px}
-.feats{display:flex;gap:6px;margin-bottom:15px}
-.feat{font-size:10px;background:#F4F4F5;color:#71717A;padding:3px 8px;border-radius:10px;font-weight:500}
-.bottom{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.price{display:flex;flex-direction:column}
-.old{font-size:13px;text-decoration:line-through;color:#A1A1AA;margin-bottom:2px}
-.new{font-size:20px;font-weight:700;color:#18181B}
-.btnn{background:linear-gradient(45deg,#18181B,#27272A);color:#fff;border:none;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.3s;box-shadow:0 3px 10px rgba(0,0,0,.1);text-decoration:none}
-.btnn:hover{background:linear-gradient(45deg,#27272A,#3F3F46);transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.15);color:#fff;text-decoration:none}
-.btnn:before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transition:.5s}
-.btnn:hover:before{left:100%}
-.icon{transition:transform .3s}
-.btnn:hover .icon{transform:rotate(-10deg) scale(1.1)}
-.meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #F4F4F5;padding-top:12px}
-.rcount{margin-left:6px;font-size:11px;color:#71717A}
-.stock{font-size:11px;font-weight:600;color:#22C55E}
-@media (max-width:400px){.card{width:90%}.title{font-size:16px}.img{height:180px}.bottom{flex-direction:column;align-items:flex-start;gap:10px}.price{margin-bottom:5px}.btn{width:100%;justify-content:center}}
+        /* ensure left alignment throughout */
+        .product-details,
+        .star-rating,
+        .product-title,
+        .stock-status,
+        .price-container {
+            text-align: left;
+            align-items: flex-start;
+        }
 
-</style>
+    </style> 
 
 
 {% endblock %}

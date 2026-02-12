@@ -7,7 +7,7 @@
     <div class="container">
     
     <!-- ============================ COMPONENT 1 ================================= -->
-     {% if not cart_items %}
+    {% if not cart_items %}
      <div class="text-center py-5">
         <h1>Your cart is empty</h1>
         <a href="{% url 'store' %}" class="btn btn-primary">Continue Shopping</a>
@@ -33,22 +33,21 @@
     <tr>
         <td>
             <figure class="itemside align-items-center">
-                <div class="aside"><img src="{{cart_item.product.image1.url}}" class="img-sm"></div>
+                <div class="aside"><img src="{{ cart_item.image }}" class="img-sm"></div>
                 <figcaption class="info">
-                    <a href="{{cart_item.product.get_url}}" class="title text-dark">{{cart_item.product.product_name}}</a>
+                    {% if cart_item.url %}
+                      <a href="{{ cart_item.url }}" class="title text-dark">{{ cart_item.name }}</a>
+                    {% else %}
+                      <span class="title text-dark">{{ cart_item.name }}</span>
+                    {% endif %}
                     <p class="text-muted small">
-                        {% if cart_item.variations.all %}
-                            {% for item in cart_item.variations.all %}
-                                {% if item.variation_category %}{{ item.variation_category | capfirst }}: {% endif %}
-                                {% with ci=item.images.first %}
-                                  {% if ci %}{{ ci.image_color }}{% endif %}
-                                {% endwith %}<br>
-                            {% endfor %}
+                        {% if cart_item.variation %}
+                          Variation: {{ cart_item.variation }}<br>
                         {% endif %}
-                        {% if cart_item.sizes %}
-                            {% if cart_item.sizes.upper_size %}Upper: {{ cart_item.sizes.upper_size }} <br>{% endif %}
-                            {% if cart_item.sizes.lower_size %}Lower: {{ cart_item.sizes.lower_size }} <br>{% endif %}
-                            {% if cart_item.sizes.shoe_size %}Shoe: {{ cart_item.sizes.shoe_size }} <br>{% endif %}
+                        {% if cart_item.size %}
+                          {% for k, v in cart_item.size.items %}
+                            {{ k }}: {{ v }}<br>
+                          {% endfor %}
                         {% endif %}
                     </p>
                 </figcaption>
@@ -56,24 +55,21 @@
         </td>
         <td> 
             <div class="d-flex align-items-center">
-                <a href="{% url 'carts:remove_cart' cart_item.product.id cart_item.id %}" class="btn btn-light mr-2" style="font-size: 16px; padding: 8px 12px;"> 
+                <a href="{% url 'carts:decrement_item' cart_item.key %}" class="btn btn-light mr-2" style="font-size: 16px; padding: 8px 12px;"> 
                     <i class="fa fa-minus"></i> 
                 </a>
-                <input type="number" min="1" max="{{ cart_item.product.stock }}" name="quantity" class="form-control text-center qty-input" data-id="{{ cart_item.id }}" data-product="{{ cart_item.product.id }}" value="{{cart_item.quantity}}" style="width: 60px; height: 40px; font-size: 16px;">
-                <form action="{% url 'carts:add_cart' cart_item.product.id %}" method="POST" class="ml-2 mb-0">
+                <input type="number" min="1" max="9999" name="quantity" class="form-control text-center qty-input" data-key="{{ cart_item.key }}" value="{{ cart_item.quantity }}" style="width: 60px; height: 40px; font-size: 16px;">
+                <form action="{% url 'carts:add_cart' cart_item.product_id %}" method="POST" class="ml-2 mb-0">
                     {% csrf_token %}
-                    {% if cart_item.variations.all %}
-                        {% for item in cart_item.variations.all %}
-                            {% with col=item.images.first.image_color %}
-                                <input type="hidden" name="color" value="{{ col }}">
-                            {% endwith %}
+                    {% if cart_item.variation %}
+                        <input type="hidden" name="color" value="{{ cart_item.variation }}">
+                    {% endif %}
+                    {% if cart_item.size %}
+                        {% for k, v in cart_item.size.items %}
+                          <input type="hidden" name="{{ k }}" value="{{ v }}">
                         {% endfor %}
                     {% endif %}
-                    {% if cart_item.sizes %}
-                        {% if cart_item.sizes.upper_size %}<input type="hidden" name="upper_size" value="{{ cart_item.sizes.upper_size }}">{% endif %}
-                        {% if cart_item.sizes.lower_size %}<input type="hidden" name="lower_size" value="{{ cart_item.sizes.lower_size }}">{% endif %}
-                        {% if cart_item.sizes.shoe_size %}<input type="hidden" name="shoe_size" value="{{ cart_item.sizes.shoe_size }}">{% endif %}
-                    {% endif %}
+                    <input type="hidden" name="quantity" value="1">
                     <button class="btn btn-light" type="submit" style="font-size: 16px; padding: 8px 12px;"> 
                         <i class="fa fa-plus"></i> 
                     </button>
@@ -82,12 +78,12 @@
         </td>
         <td> 
             <div class="price-wrap"> 
-                <var class="price">RS. {{cart_item.sub_total}}</var> 
-                <small class="text-muted"> Rs. {{cart_item.product.price}} each </small> 
-            </div> <!-- price-wrap .// -->
+                <var class="price">RS. {{ cart_item.sub_total }}</var> 
+                <small class="text-muted"> Rs. {{ cart_item.price }} each </small> 
+            </div>
         </td>
         <td class="text-right"> 
-        <a href="{% url 'carts:remove_cart_item' cart_item.product.id cart_item.id %}" onclick="return confirm('Are you sure you want to remove this item?')" class="btn btn-danger"> Remove</a>
+        <a href="{% url 'carts:remove_item' cart_item.key %}" onclick="return confirm('Are you sure you want to remove this item?')" class="btn btn-danger"> Remove</a>
         </td>
     </tr>
     {% endfor %}
@@ -103,21 +99,15 @@
             <div class="card-body">
                 <dl class="dlist-align">
                   <dt>Total price:</dt>
-                  <dd class="text-right">Rs. {{total}}</dd>
-                </dl>
-                <dl class="dlist-align">
-                  <dt>Tax:</dt>
-                  <dd class="text-right"> Rs. {{tax}}</dd>
-                </dl>
-                <dl class="dlist-align">
-                  <dt>Grand Total:</dt>
-                  <dd class="text-right text-dark b"><strong>Rs. {{grand_total}}</strong></dd>
+                  <dd class="text-right">Rs. {{ total }}</dd>
                 </dl>
                 <hr>
                 <p class="text-center mb-3">
                     <img src="{% static 'images/misc/payments.png' %}" height="26">
                 </p>
-                <a href="{% url 'carts:checkout' %}" class="btn btn-primary btn-block"> Checkout </a>
+                {% if place_order_whatsapp %}
+                  <a href="{{ place_order_whatsapp }}" target="_blank" class="btn btn-success btn-block"> Place Order on WhatsApp </a>
+                {% endif %}
                 <a href="{% url 'store' %}" class="btn btn-light btn-block">Continue Shopping</a>
             </div> <!-- card-body.// -->
             </div> <!-- card.// -->
@@ -145,34 +135,16 @@
 {% block scripts %}
 <script>
     $(document).ready(function() {
-        // Prevent exceeding stock via input
+        // Update quantity when user changes input
         $('.qty-input').on('change', function() {
             var $input = $(this);
             var quantity = parseInt($input.val(), 10) || 1;
-            var max = parseInt($input.attr('max'), 10) || 1;
-            var cartItemId = $input.data('id');
-            var productId = $input.data('product');
             if (quantity < 1) { quantity = 1; }
-            if (quantity > max) {
-                alert('Quantity cannot exceed available stock (' + max + ').');
-                quantity = max;
-            }
             $input.val(quantity);
-            window.location.href = '/cart/update/' + productId + '/' + cartItemId + '/?qty=' + quantity;
-        });
-
-        // Prevent increasing via plus button beyond stock
-        $('.qty-input').each(function(){
-            var $input = $(this);
-            var max = parseInt($input.attr('max'), 10) || 1;
-            var $form = $input.closest('td').find('form');
-            $form.on('submit', function(e){
-                var current = parseInt($input.val(), 10) || 1;
-                if (current >= max) {
-                    alert('Quantity cannot exceed available stock (' + max + ').');
-                    e.preventDefault();
-                }
-            });
+            var itemKey = $input.data('key');
+            if (itemKey) {
+                window.location.href = '/cart/update/' + itemKey + '/?qty=' + quantity;
+            }
         });
     });
 </script>

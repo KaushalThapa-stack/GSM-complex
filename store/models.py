@@ -86,10 +86,8 @@ class Product(models.Model):
         return count
 
     def clean(self):
-        # Validate min 2 images
-        if not self.image1 or not self.image2:
-            raise ValidationError("At least 2 product images are required.")
-        # Validate min 2 features
+        # Image validation is handled by ProductImageInlineFormSet in admin
+        # Features validation
         if not self.feature1 or not self.feature2:
             raise ValidationError("At least 2 features are required.")
 
@@ -125,6 +123,18 @@ class Product(models.Model):
         if self.child_category:
             return self.child_category.parent.key
         return None
+
+    def get_image_url(self):
+        """Get the first available product image URL - prioritize ProductImage, fallback to legacy image1"""
+        # Try to get first ProductImage
+        first_product_image = self.product_images.first()
+        if first_product_image and first_product_image.image:
+            return first_product_image.image.url
+        # Fallback to legacy image1 field
+        if self.image1:
+            return self.image1.url
+        # Return empty string if no image available
+        return ''
 
     def get_available_sizes(self):
         """Get sizes available for this product (intersection of selected and category sizes)"""
@@ -194,7 +204,6 @@ class Product(models.Model):
 class ProductImage(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='product_images')
     image = models.ImageField(upload_to='photos/products')
-    image_name = models.CharField(max_length=200, blank=True, null=True)
     order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -202,7 +211,7 @@ class ProductImage(models.Model):
         ordering = ['order', 'id']
 
     def __str__(self):
-        return f"{self.product.product_name} - {self.image_name or self.id}"
+        return f"{self.product.product_name} - Image {self.id}"
 
 
 

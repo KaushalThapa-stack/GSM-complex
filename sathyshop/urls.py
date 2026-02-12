@@ -17,13 +17,11 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('store/', include('store.urls')),
     path('cart/', include('carts.urls')),
-    path('accounts/', include('accounts.urls')),
     path('contact/', views.contact, name='contact'),
     path('about/', views.about, name='about'),
     path('searchbar/', views.search_page, name='search_page'),
 
-    # orders
-    path('orders/', include('orders.urls')),
+    # orders app removed from frontend routing (WhatsApp-only ordering)
 
     # sitemap
     path(

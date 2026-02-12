@@ -28,7 +28,7 @@ class ProductImageInline(admin.TabularInline):
     extra = 1
     max_num = 5
     formset = ProductImageInlineFormSet
-    fields = ('image', 'image_name', 'order')
+    fields = ('image', 'order')
 
 
 class VariationImageInlineFormSet(BaseInlineFormSet):
