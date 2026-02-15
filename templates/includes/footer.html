@@ -15,7 +15,7 @@
         .footer-top-hr {
             width: 100%;
             height: 10px!important;           /* exactly 10px height */
-            background-color: #ffe600 !important; /* golden yellow – matches your earlier carousel color */
+            background-color:transparent; /* golden yellow – matches your earlier carousel color */
             border: none;
             margin: 0;
             padding: 0;
@@ -143,15 +143,15 @@
 
         /* ===== COPYRIGHT BAR – EXACTLY AS IN YOUR IMAGE ===== */
         .footer-copyright {
-            background-color: #e6e6e6;   /* slightly darker than footer bg – classic separation */
+            background-color: #414141;   /* slightly darker than footer bg – classic separation */
             padding: 18px 60px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
-            color: #333;
-            font-size: 18px;
+            color: #f3f3f3;
+            font-size: 20px;
             border-top: 1px solid #ccc;   /* subtle separation */
         }
 
@@ -224,16 +224,16 @@
         }
 
         /* remove default hr styling */
-        hr {
+        /* hr {
             display: none;
-        }
+        } */
         .footer-top-hr {
             display: block;  /* our custom 10px hr */
         }
     </style>
 
     <!-- ===== 10px HR TAG AT THE VERY TOP – HEIGHT 10px, GOLDEN YELLOW ===== -->
-  <hr class="footer-top-hr">
+  <hr class="footer-top-hr" style="background-color: #ffe600;">
 
   <footer class="footer-exact">
 
@@ -298,7 +298,7 @@
         Copyright @2026 GSM Online Mart | All Rights Reserved.
     </div>
     <div class="powered-bottom">
-        Powered By: <img src="{% static 'images/gsmlogo.jpg' %}" alt="logo" width="50px" height="50px">
+        Powered By: <a href="https://websaathy.com/" target="_blank" style="cursor: pointer;"><img src="{% static 'images/49621033071.png' %}" alt="logo" width="120px" height="60px"></a>
     </div>
 </div>
 <!-- ========================= FOOTER END // ========================= -->

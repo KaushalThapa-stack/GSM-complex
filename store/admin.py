@@ -251,6 +251,8 @@ class ProductAdmin(admin.ModelAdmin):
 
 
 
+
+
 class VariationAdmin(admin.ModelAdmin):
     list_display = ('product','variation_category','get_color_value','is_active')
     list_editable = ('is_active',)

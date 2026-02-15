@@ -569,6 +569,12 @@ a {
 
 }
 
+@media (max-width: 415px){
+    .hamburger{
+        padding-right: 30px!important;
+    }
+}
+
 /* RESET NAV LINK STYLES */
 .nav-links a,
 .nav-links a:visited,
@@ -602,5 +608,8 @@ a {
     height: 15px;
     width: 100%;
     background-color: #bdb540d4;
+    opacity: 1!important;
 }
+
+
 

@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .section-FAQ {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #000000;
+    }
+
+    .faq-title {
+      color: rgb(180, 158, 19);
+      font-size: 28px;
+      font-weight: 600;
+      margin: 40px auto;
+      text-decoration: underline;
+      text-decoration-thickness: 5px;
+      text-decoration-color: #fff
+    }
+
+    .faq-container {
+      max-width: 1000px;
+      margin: auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #ddd;
+    }
+
+    .faq-question {
+      cursor: pointer;
+      font-size: 20px;
+      padding: 15px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+      color: #7f7f7f;
+    }
+
+    .faq-question:hover {
+      background: #f0f0f0;
+    }
+
+    .faq-answer {
+      font-size: 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 20px;
+      color: #7f7f7f;
+    }
+
+    .faq-answer.open {
+      max-height: 200px; /* enough space for text */
+      padding: 15px;
+    }
+
+    .faq-toggle {
+      font-size: 18px;
+      transition: transform 0.3s;
+    }
+
+    .faq-toggle.rotate {
+      transform: rotate(45deg);
+    }
+
+    @media (max-width: 600px) {
+      .faq-container {
+        padding: 10px;
+      }
+      .faq-question {
+        font-size: 14px;
+      }
+
+      .faq-answer {
+        font-size: 16px;
+      }
+    }
+  </style>
+<section class="section-FAQ">
+  <h2 class="faq-title" style="text-align: center;">FREQUENTLY ASKED QUESTIONS</h2>
+  <div class="faq-container">
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>1. How can I place an order?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        You can place an order only through WhatsApp by contacting us directly and sharing the product details.
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>2. What payment methods do you accept?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        You can place an order only through WhatsApp by contacting us directly and sharing the product details.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>3. Are the prices shown on the website final?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes, all prices listed are final and inclusive of applicable charges.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>4. Do you deliver all over Nepal?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes, we deliver across Nepal through our logistics partners.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>5. How long does delivery take?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery usually takes 2–5 business days depending on your location.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>6. Are there delivery charges?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>7. Can I track my order?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>8. Can I cancel my order?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>9. Do you accept returns or exchanges?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>10. Do you provide refunds?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>11. How do I request an exchange?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>12. Can I exchange a product if I don’t like it or the size doesn’t fit?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>13. Are the products exactly like the images on the website?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>14. Do you sell original branded products?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>15. What information do I need to provide while ordering?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>16. What happens if my order is delayed?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>17. What happens if my product is lost during delivery?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>18. Are you responsible if I misuse the product?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Delivery charges vary based on location and will be shown during order confirmation.
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const questions = document.querySelectorAll('.faq-question');
+    questions.forEach(q => {
+      q.addEventListener('click', () => {
+        const answer = q.nextElementSibling;
+        const toggle = q.querySelector('.faq-toggle');
+
+        answer.classList.toggle('open');
+        toggle.classList.toggle('rotate');
+      });
+    });
+  </script>
+</section>
+{% endblock %}

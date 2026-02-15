@@ -2,19 +2,178 @@
 {% load static %}
 
 {% block content %}
-<section class="section-content padding-y bg">
-  <div class="container">
-    <h2 class="mb-4">About Gadtola Suppliers</h2>
-    <p>Shop name: Gadtola Suppliers</p>
-    <p>Located in: Attriya-02, Kailali, Nepal</p>
-    <p>Sales and Service: Desktop,Laptop,Printer,Projector,CCTV Camera,Inverter,Battery</p>
+<section class="about-section">
+    <div class="about-container">
 
-    <div class="mt-4">
-      <h5>Find Us on Map</h5>
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3495.905778205138!2d80.5512831755074!3d28.811881575567273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a191576a08fd63%3A0xc71fbe8e343ca6b7!2sGadtola%20Suppliers!5e0!3m2!1sen!2snp!4v1766315205882!5m2!1sen!2snp" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe>
-      </div>
+        <!-- LEFT CONTENT -->
+        <div class="about-left">
+
+            <h2>About GSM Complex</h2>
+            <p>
+                GSM Complex is a clothing store located in Lotus Galli, Attariya.
+                We offer stylish and affordable menswear for everyday use and modern fashion.
+                Our collection is curated to combine comfort, style, and value,
+                keeping up with the latest trends for young men in and around Attariya.
+            </p>
+
+            <h2>Store Information</h2>
+            <ul class="store-info">
+                <li>Opening Time : 8:00 AM</li>
+                <li>Closing Time : 8:00 PM</li>
+                <li>Fully Closed : 15 and 28th of every month</li>
+                <li>Shop Owner : Zitesh Khadka</li>
+            </ul>
+
+            <h2>Visit Socials</h2>
+            <div class="social-icons">
+                <a href="#"><i class="ri-tiktok-fill"></i></a>
+                <a href="#"><i class="ri-instagram-fill"></i></a>
+                <a href="#"><i class="ri-facebook-fill"></i></a>
+            </div>
+
+            <h2>Quick Links</h2>
+            <ul class="quick-links">
+                <li><a href="#">Policies</a></li>
+                <li><a href="#">Terms and Conditions</a></li>
+                <li><a href="#">Frequently Asked Questions</a></li>
+            </ul>
+
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div class="about-right">
+            <img src="{% static 'images/Aboutpage-img.png' %}" alt="GSM Complex">
+        </div>
+
     </div>
-  </div>
 </section>
+
+<style>
+
+body{
+    background:#000;
+    color:#ccc;
+}
+
+/* MAIN SECTION */
+.about-section{
+    padding:70px 5%;
+    background:#000;
+}
+
+/* FLEX CONTAINER */
+.about-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:60px;
+}
+
+/* LEFT SIDE */
+.about-left{
+    flex:1;
+    max-width:550px;
+}
+
+.about-left h2{
+    color:#d4af37;
+    font-size:30px;
+    font-weight: 600;
+    margin-bottom:20px;
+}
+
+.about-left p{
+    color:#aaa;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.about-left h3{
+    color:#d4af37;
+    font-size:24px;
+    font-weight: 600; 
+    margin-bottom:20px;
+    margin-top:20px;
+}
+
+.store-info li{
+    list-style:none;
+    margin-bottom:12px;
+    color:#aaa;
+}
+
+.social-icons{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.social-icons a{
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#1a1a1a;
+    color:#d4af37;
+    font-size:18px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.social-icons a:hover{
+    background:#d4af37;
+    color:#000;
+}
+
+.quick-links li{
+    list-style:none;
+    margin-bottom:12px;
+}
+
+.quick-links a{
+    text-decoration:none;
+    color:#aaa;
+    transition:0.3s;
+}
+
+.quick-links a:hover{
+    color:#d4af37;
+}
+
+/* RIGHT SIDE */
+.about-right{
+    flex:1;
+    display:flex;
+    justify-content:flex-end;
+}
+
+.about-right img{
+    width:100%;
+    max-width:650px;
+    height:auto;
+    object-fit:cover;
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+    .about-container{
+        flex-direction:column;
+    }
+
+    .about-right{
+        justify-content:center;
+        margin-top:40px;
+    }
+
+    .about-left{
+        max-width:100%;
+    }
+
+    .about-right img{
+        max-width:100%;
+    }
+}
+
+</style>
 {% endblock %}

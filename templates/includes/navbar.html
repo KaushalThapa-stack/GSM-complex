@@ -90,6 +90,8 @@
 }
 
 
+
+
 </style>
 
 <nav class="navbar">
@@ -128,9 +130,9 @@
             <a href="#">About +</a>
             <ul class="dropdown-menu">
                 <li><a href="{% url 'about' %}">About Us</a></li>
-                <li><a href="#">FAQs</a></li>
-                <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="{% url 'FAQ' %}">FAQs</a></li>
+                <li><a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
+                <li><a href="{% url 'terms_conditions' %}">Terms & Conditions</a></li>
             </ul>
         </li>
 

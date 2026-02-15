@@ -36,6 +36,16 @@ def about(request):
 def search_page(request):
     return render(request, 'search_page.html')
 
+def FAQ(request):
+    return render(request, 'FAQ.html')
+
+def privacy_policy(request):
+    return render(request, 'privacy_policy.html')
+
+def terms_conditions(request):
+    return render(request, 'terms_conditions.html')
+
 
 def custom_404(request, exception=None):
     return render(request, '404.html', status=404)
+

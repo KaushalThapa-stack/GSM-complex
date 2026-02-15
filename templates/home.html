@@ -178,9 +178,9 @@
             flex-direction: row !important;   
             align-items: center !important;
             justify-content: flex-start !important; 
-            gap: 8px;               /* reduced gap between icon & text */
+            gap: 5px;               /* reduced gap between icon & text */
             margin: 0 !important;
-            padding: 8px 10px !important;  /* 🔽 VERTICAL PADDING REDUCED – lowers cell height */
+            padding: 4px 6px !important;  /* 🔽 VERTICAL PADDING REDUCED – lowers cell height */
             box-sizing: border-box;
             position: relative;
             flex-wrap: nowrap !important;       
@@ -360,6 +360,8 @@
 
 <!-- ========================= SECTION  ========================= -->
  
+<!-- Product-card-Html -->
+
 <section class="section-name" style="background-color: #000;">
 
 <style>
@@ -429,7 +431,7 @@
 
                     
                     <div class="product-title">
-                        <span class="title-line1"><a href="{{ product.get_url }}">{{ product.product_name|slice:":20"}}…</a></span>
+                        <span class="title-line1"><a href="{{ product.get_url }}">{{ product.product_name|slice:":15"}}…</a></span>
                         <span class="title-line2">Jacket</span>
                     </div>
 
@@ -472,18 +474,162 @@
 </section> 
 <!-- ========================= SECTION  END// ========================= -->
 
+<!-- Combos-Html -->
+<section>
+    <div class="featured-combos" style="background-color: #000; padding: 40px 0;">
+        <header class="section-heading"  style="text-align: center;"  >
+        <h3 class="custom-underline text-center mb-lg-5" style="color: #fff;">Featured Combos</h3>
+
+        <div style="padding-bottom: 40px;">
+            <img src="{% static 'images/winter-combos.png' %}" alt="winter combos" style="width: 100%; height: auto; border-radius: 20px;">
+            <a href="#">
+                <button class="winter-btn11" id="btn-id44" style="padding: 0.8rem 2.5rem; color: #ffb83b; background-color: transparent; border-radius: 5px; border: 2px solid #ffb83b; font-size: 25px; font-weight: 400;">Shop Now</button>
+            </a>
+        </div>
+        <div style="padding-bottom: 30px;">
+            <img src="{% static 'images/cool-combos.png' %}" alt="cool combos" style="width: 100%; height: auto; border-radius: 20px;">
+            <a href="#">
+                <button class="cool-btn22" id="btn-id44" style="padding: 0.8rem 2.5rem; color: rgb(149, 196, 252) ; background-color: transparent; border-radius: 5px; border: 2px solid rgb(158, 197, 246); font-size: 25px; font-weight: 400;" >Shop Now</button>
+            </a>
+        </div>
+    </div>
+</section>
 
 
+<!-- Brand-scroller-HTML -->
+<section>
+    <div style="background-color: #000; padding: 40px 0; ">
+        <header class="section-heading"  style="text-align: center;" >
+        <h3 class="custom-underline text-center mb-lg-5" style="color: #fff;">Featured Brands</h3>
+
+        <div class="marquee-container">
+  <button class="prev-btn">&#10094;</button>
+
+    <div class="marquee-track" id="track">
+        <div class="logo-box">
+        <img src="{% static 'images/27.png' %}" alt="Nike">
+        </div>
+        <div class="logo-box">
+        <img src="{% static 'images/29.png' %}" alt="365 Vintage Denim" 
+            style="max-width:90%;">
+        </div>
+        <div class="logo-box">
+        <img src="{% static 'images/31.png' %}" alt="Puma">
+        </div>
+        <div class="logo-box">
+        <img src="{% static 'images/33.png' %}" alt="Adidas">
+        </div>
+        <!-- You can add more logos here if you want infinite loop feel -->
+        <div class="logo-box">
+            <img src="{% static 'images/35.png' %}" alt="Nike">
+        </div>
+        <div class="logo-box">
+            <img src="{% static 'images/37.png' %}" alt="365 Vintage Denim" >  
+        </div>
+        <div class="logo-box">
+            <img src="{% static 'images/39.png' %}" alt="365 Vintage Denim" >  
+        </div>
+        <div class="logo-box">
+            <img src="{% static 'images/41.png' %}" alt="365 Vintage Denim" >  
+        </div>
+    </div>
+
+  <button class="next-btn">&#10095;</button>
+</div>
+    </div>
+</section>
+
+<!-- Brand-scroller-css -->
+  <style>
+
+      .marquee-container {
+        position: relative;
+        max-width: 1300px;
+        margin: 40px auto;
+        /* This padding creates a "safe zone" for buttons so logos don't go under them */
+        padding: 0 60px; 
+        overflow: hidden;
+      }
+
+      .marquee-track {
+        display: flex;
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        gap: 40px;
+        padding: 10px 0;
+      }
+
+      .logo-box {
+        flex: 0 0 250px; /* Keep fixed width for consistent math */
+        height: 250px;
+        background: #000;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+      }
+
+      .logo-box img {
+        max-width: 80%;
+        max-height: 70%;
+        object-fit: contain;
+        filter: grayscale(100%);
+      }
+
+    /* Arrow buttons */
+      .prev-btn, .next-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 60px;
+        background: #bba503;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        z-index: 100; /* Ensure they stay on top */
+        cursor: pointer;
+        border: 1px solid #000;
+      }
+
+    .prev-btn:hover, .next-btn:hover {
+      background: rgba(0,0,0,0.9);
+      border-color: #bba503;
+    }
+
+    .prev-btn { left: 5px; }  
+    .next-btn { right: 5px; }
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .logo-box {
+        flex: 0 0 180px;
+        height: 90px;
+      }
+      .marquee-container {
+        padding: 0 40px;
+      }
+      .prev-btn, .next-btn {
+        width: 30px;
+        height: 34px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-box {
+        flex: 0 0 140px;
+        height: 80px;
+      }
+      .marquee-container {
+        padding: 0 30px;
+      }
+    }
+  </style>
+
+<!-- Product-card-css -->
     <style>
 
-        /* body {
-            background: #000000 !important;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            width: 100%;
-        } */
+
 
         .section-name{
             background: #000000 !important;
@@ -506,7 +652,7 @@
             flex-wrap: wrap;
             justify-content: center; /* center cards in the container */
             align-items: stretch;
-            gap: 1rem;
+            gap: 2rem;
             margin: 0 auto;
         }
 
@@ -515,7 +661,7 @@
             background: black;
             border-radius: 20px;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
-            width: 360px;
+            width: 350px;
             
             /* CRITICAL: card itself has NO padding */
             padding: 0;
@@ -527,7 +673,7 @@
             
             transition: all 0.2s ease;
             position: relative;
-            border: 1px solid #a7a7a7; /* MOVED BORDER HERE to card instead of details */
+            border: 1px solid #a7a7a7;
             will-change: transform;
             overflow: hidden; /* keeps border radius clean with image */
         }
@@ -581,8 +727,8 @@
 
         /* product title - EXACT casing */
         .product-title {
-            font-weight: 700;
-            font-size: 1.6rem;
+            font-weight: 600;
+            font-size: 1.2rem;
             line-height: 1.1;
             color: #0e1c2c;
             margin-bottom: 0.4rem;
@@ -597,7 +743,7 @@
             text-decoration: none;
             display: block;
             font-size: 2rem;
-            font-weight: 500;
+            font-weight: 600;
             color: #fff;
         }
 
@@ -612,12 +758,12 @@
         /* stock status */
         .stock-status {
             font-weight: 500;
-            color: #1de14e;
+            color: #fff;
             font-size: 1rem;
             letter-spacing: 0.2px;
             margin: 0.6rem 0 0.9rem;
             text-transform: none;
-            border-bottom: 2px solid #e4e9f0;
+            /* border-bottom: 2px solid #e4e9f0; */
             padding-bottom: 0.9rem;
             width: 100%;
             text-align: left;
@@ -626,9 +772,9 @@
         /* price container */
         .price-container {
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            gap: 0.8rem;
+            gap: 1rem;
             margin-bottom: 0.5rem;
             font-weight: 600;
             width: 100%;
@@ -640,7 +786,7 @@
             padding: 0.35rem 1rem;
             border-radius: 40px; */
             font-weight: 700;
-            color: #ffb83b;
+            color: #bfb119;
             font-size: 1.25rem;
             letter-spacing: 0.2px;
             /* border: 1px solid #e2e8f0; */
@@ -655,13 +801,13 @@
 
          a .order-btn {
             align-items: center!important;
-            background: #e0c111;
+            background: #caae0c;
             color: white;
             font-weight: 600;
             font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 2.5px;
-            padding: 0.8rem 7rem;
+            padding: 0.8rem 6.7rem;
             border-radius: 5px;
             border: none;
             width: fit-content;
@@ -670,6 +816,22 @@
             box-shadow: 0 6px 14px rgba(0,0,0,0.06);
         }
 
+        #btn-id44{
+            transition: all 0.3s ease-in-out;
+        }
+
+        .winter-btn11:hover {
+            background: #caae0c!important;
+            color: #000!important;
+        }
+
+        .cool-btn22:hover {
+            background: rgb(149, 196, 252)!important;
+            color: #000!important;
+        }
+
+
+
         /* FULLY RESPONSIVE */
         @media (max-width: 850px) {
 
@@ -677,7 +839,8 @@
                 opacity: 1;
                 visibility: visible;
                 transform: translateY(0);
-                padding: 0.8rem 6rem;
+                padding: 0.8rem 7rem;
+                margin:none;
             }
             .card-collection {
                 justify-content: center;
@@ -687,6 +850,12 @@
             }
             .product-details {
                 padding: 1.4rem 1.4rem 1.6rem 1.4rem;
+                border: 2px solid #a7a7a7;
+            }
+
+            #btn-id44 {
+                padding: 0.6rem 2rem!important;
+                font-size: 20px!important;
             }
         }
 
@@ -696,7 +865,8 @@
                 opacity: 1;
                 visibility: visible;
                 transform: translateY(0);
-                padding: 0.8rem 5rem;
+                padding: 0.8rem 6rem;
+                margin: none;
             }
 
             .card-collection {
@@ -708,12 +878,17 @@
             }
             .product-details {
                 padding: 1.3rem 1.3rem 1.5rem 1.3rem;
+                border: 2px solid #a7a7a7;
             }
             .title-line1, .title-line2 {
                 font-size: 1.5rem;
             }
             .product-image img {
                 height: 240px;
+            }
+            #btn-id44 {
+                padding: 0.5rem 1rem!important;
+                font-size: 15px!important;
             }
         }
 
@@ -728,6 +903,58 @@
         }
 
     </style> 
+
+<!-- Brand-scroller-JS -->
+<script>
+  const track = document.getElementById('track');
+  const prevBtn = document.querySelector('.prev-btn');
+  const nextBtn = document.querySelector('.next-btn');
+
+  let currentIndex = 0;
+
+  function slideTo(index) {
+    const box = track.querySelector('.logo-box');
+    const boxWidth = box.offsetWidth + 20; // Width + gap
+    
+    // Calculate how many items can fit in the visible area
+    const visibleAreaWidth = track.parentElement.clientWidth - 120; // subtract padding
+    const maxVisibleItems = Math.floor(visibleAreaWidth / boxWidth);
+    
+    // The real "limit" is the total items minus the ones already visible
+    const maxScrollIndex = track.children.length - maxVisibleItems;
+
+    if (index > maxScrollIndex) {
+      currentIndex = 0; // Jump back to start if no more images on right
+    } else if (index < 0) {
+      currentIndex = maxScrollIndex; // Jump to end if going back from start
+    } else {
+      currentIndex = index;
+    }
+
+    track.style.transform = `translateX(-${currentIndex * boxWidth}px)`;
+  }
+
+  function nextSlide() { slideTo(currentIndex + 1); }
+  function prevSlide() { slideTo(currentIndex - 1); }
+
+  // Event Listeners
+  nextBtn.addEventListener('click', () => {
+    clearInterval(auto);
+    nextSlide();
+    auto = setInterval(nextSlide, 3000);
+  });
+
+  prevBtn.addEventListener('click', () => {
+    clearInterval(auto);
+    prevSlide();
+    auto = setInterval(nextSlide, 3000);
+  });
+
+  let auto = setInterval(nextSlide, 3000);
+
+  // Responsive fix: recalculate position if window size changes
+  window.addEventListener('resize', () => slideTo(currentIndex));
+</script>
 
 
 {% endblock %}

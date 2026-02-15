@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block content %}
+    
+      <style>
+
+    .policies-container {
+      width: auto;
+      margin: 1% ;
+      padding-left: 2.5%;
+      background: #000;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .policies-container h1 {
+      text-align: start;
+      margin-bottom: 30px;
+      color: rgba(216, 191, 26, 0.908)!important;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 40px auto;
+      text-decoration: underline!important;
+      text-decoration-thickness: 5px!important;
+      text-decoration-color: #fff!important;
+    }
+    
+
+    .policy {
+      margin-bottom: 25px;
+    }
+
+    
+
+    .policy h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: rgba(216, 191, 26, 0.873)!important;
+    }
+
+    .policy ul {
+      list-style: disc;
+    }
+
+    .policy ul li {
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+      line-height: 1.5;
+      color: #fff;
+    }
+
+    .policy p {
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+      line-height: 1.5;
+      color: #fff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .policies-container {
+        margin: 20px;
+        padding: 15px;
+      }
+
+      .policies-container h1 {
+        font-size: 1.6rem;
+        text-align: center;
+      }
+
+      .policy h2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .policies-container {
+        margin: 10px;
+        padding: 10px;
+      }
+
+      .policies-container h1 {
+        font-size: 1.4rem;
+        
+      }
+
+      .policy h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+    }
+  </style>
+<body style="background-color: #000;">
+    <div class="policies-container">
+    <h1>Terms and Conditions</h1>
+
+    <div class="policy">
+      <h2>1. Acceptance of Terms</h2>
+        <p>By placing an order on our website, you agree to these Terms and Conditions. If you do not agree with any part of these terms, please do not place an order.</p>
+
+    </div>
+
+    <div class="policy">
+      <h2>2. Eligibility</h2>
+        <p>You must be at least 18 years old to place an order on our website. By placing an order, you confirm that you are of legal age and have the right to enter into a binding contract.</p>
+    </div>
+
+    <div class="policy">
+      <h2>3. Use of website</h2>
+        <p>You agree to use our website only for lawful purposes and in a manner that does not infringe the rights of, or restrict or inhibit the use of, any third party.</p>
+    </div>
+
+    <div class="policy">
+      <h2>4. Orders & Policies Reference</h2>
+        <p>For more detailed information about orders, payment methods, and other policies, please refer to our <a href="{% url 'privacy_policy' %}">Policies</a> page.</p>s
+    </div>
+
+    <div class="policy">
+      <h2>5. Product Information Disclaimer</h2>
+        <p>All product information provided on our website is for general informational purposes only. We do not warrant the accuracy, completeness, or usefulness of any product information. Any reliance you place on such information is strictly at your own risk.</p>
+    </div>
+
+    <div class="policy">
+      <h2>6. Intellectual Property</h2>
+        <p>All trademarks, logos, and other intellectual property displayed on our website are the property of GSM Complex or its licensors. You may not use, reproduce, or distribute any of these intellectual property without prior written permission.</p>
+    </div>
+
+
+    <div class="policy">
+      <h2>7. Limitation of Liability</h2>
+        <p>GSM Complex shall not be lable for:</p>
+        <ul>
+            <li>Any damage to your property or loss of data that occurs as a result of using our website or services.</li>
+            <li>Any indirect, incidental, or consequential damages arising out of or in connection with your use of our website or services.</li>
+            <li>Any loss of profits or revenues arising out of or in connection with your use of our website or services.</li>
+            <li>Any loss of goodwill or reputation arising out of or in connection with your use of our website or services.</li>
+        </ul>
+        <p>To the fullest extent permitted by law, GSM Complex shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or in connection with your use of our website or the purchase of any products from us.</p>
+    </div>
+
+    <div class="policy">
+      <h2>8. Modifications to Terms</h2>
+        <p>To the fullest extent permitted by law, GSM Complex shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or in connection with your use of our website or the purchase of any products from us.</p>
+    </div>
+
+
+    <div class="policy">
+      <h2>9. Governing Law</h2>
+        <p>These Terms and Conditions are governed by and construed in accordance with the laws of Nepal. Any disputes arising out of or in connection with these terms shall be subject to the exclusive jurisdiction of the courts of Nepal.</p>
+    </div>
+
+    <div class="policy">
+      <h2>10. Contact</h2>
+        <p>If you have any questions or concerns about these Terms and Conditions, please contact us at <a href="https://wa.me/9779860000000" target="_blank">+977-9860000000</a> or email us at <a href="mailto:info@gsmcomplex.com" target="_blank">info@gsmcomplex.com</a>.</p>
+    </div>
+
+    
+  </div>
+</body>
+{% endblock %}

@@ -5,152 +5,563 @@
 
 {% block content %}
 
+
+<!-- Product-card-css -->
+    <style>
+
+
+
+        .section-name{
+            background: #000000 !important;
+            justify-content: center !important;
+            align-items: center!important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            width: 100%;
+
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+            margin-top: 55px;
+        }
+        /* card grid - left aligned */
+        .card-collection {
+            max-width: 1500px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* center cards in the container */
+            align-items: stretch;
+            gap: 2rem;
+            margin: 0 auto;
+        }
+
+        /* INDIVIDUAL CARD - completely restructured */
+        .product-card {
+            background: black;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            width: 350px;
+            
+            /* CRITICAL: card itself has NO padding */
+            padding: 0;
+            
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            
+            transition: all 0.2s ease;
+            position: relative;
+            border: 1px solid #a7a7a7;
+            will-change: transform;
+            overflow: hidden; /* keeps border radius clean with image */
+        }
+
+        /* Hover effect - white border */
+        /* .product-card:hover {
+            border: 2px solid #ffffff;
+            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.1);
+        } */
+
+        /* --- IMAGE DIV - NO PADDING, edge to edge --- */
+        .product-image {
+            background-color: #ffb83b;
+            width: 100%;
+            line-height: 0; /* removes any extra space */
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            border-radius: 18px 18px 0 0; /* rounded only top corners, matches card */
+        }
+
+        /* --- DETAILS CONTAINER - has padding left, right, bottom ONLY --- */
+        .product-details {
+            background-color: #000;
+            width: 100%;
+            padding: 1.5rem 1.5rem 1.5rem 1.5rem;  /* left, right, bottom padding */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            border: 1px solid #a7a7a7;
+        }
+
+        /* ★★★★★ star rating */
+        .star-rating {
+            font-size: 1.4rem;
+            letter-spacing: 6px;
+            color: #ffb83b;
+            margin-bottom: 0.7rem;
+            line-height: 1;
+            text-align: left;
+            width: 100%;
+        }
+
+        /* product title - EXACT casing */
+        .product-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            line-height: 1.1;
+            color: #0e1c2c;
+            margin-bottom: 0.4rem;
+            text-transform: none;
+            letter-spacing: 0.3px;
+            word-break: break-word;
+            text-align: left;
+            width: 100%;
+        }
+
+        .title-line1 a {
+            text-decoration: none;
+            display: block;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .title-line2 {
+            display: block;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #fff;
+            margin-top: 8px;
+        }
+
+        /* stock status */
+        .stock-status {
+            font-weight: 500;
+            color: #fff;
+            font-size: 1rem;
+            letter-spacing: 0.2px;
+            margin: 0.6rem 0 0.9rem;
+            text-transform: none;
+            /* border-bottom: 2px solid #e4e9f0; */
+            padding-bottom: 0.9rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        /* price container */
+        .price-container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .price-item {
+            /* background: #6b6b6b;
+            padding: 0.35rem 1rem;
+            border-radius: 40px; */
+            font-weight: 700;
+            color: #bfb119;
+            font-size: 1.25rem;
+            letter-spacing: 0.2px;
+            /* border: 1px solid #e2e8f0; */
+        }
+        .price-item.old {
+            color: #888;
+            text-decoration: line-through;
+            font-size: 1.25rem;
+        }
+        /* ORDER NOW button - hidden by default */
+
+
+         a .order-btn {
+            align-items: center!important;
+            background: #caae0c;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            padding: 0.8rem 6.7rem;
+            border-radius: 5px;
+            border: none;
+            width: fit-content;
+            margin: 0.8rem auto 0.2rem auto!important;  /* THIS centers it */
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+        }
+
+        #btn-id44{
+            transition: all 0.3s ease-in-out;
+        }
+
+        .winter-btn11:hover {
+            background: #caae0c!important;
+            color: #000!important;
+        }
+
+        .cool-btn22:hover {
+            background: rgb(149, 196, 252)!important;
+            color: #000!important;
+        }
+
+
+
+        /* FULLY RESPONSIVE */
+        @media (max-width: 850px) {
+
+            a .order-btn{
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                padding: 0.8rem 7rem;
+                margin:none;
+            }
+            .card-collection {
+                justify-content: center;
+            }
+            .product-card {
+                width: 390px;
+            }
+            .product-details {
+                padding: 1.4rem 1.4rem 1.6rem 1.4rem;
+                border: 2px solid #a7a7a7;
+            }
+
+            #btn-id44 {
+                padding: 0.6rem 2rem!important;
+                font-size: 20px!important;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            a .order-btn{
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                padding: 0.8rem 6rem;
+                margin: none;
+            }
+
+            .card-collection {
+                justify-content: center;
+            }
+            .product-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            .product-details {
+                padding: 1.3rem 1.3rem 1.5rem 1.3rem;
+                border: 2px solid #a7a7a7;
+            }
+            .title-line1, .title-line2 {
+                font-size: 1.5rem;
+            }
+            .product-image img {
+                height: 240px;
+            }
+            #btn-id44 {
+                padding: 0.5rem 1rem!important;
+                font-size: 15px!important;
+            }
+        }
+
+        /* ensure left alignment throughout */
+        .product-details,
+        .star-rating,
+        .product-title,
+        .stock-status,
+        .price-container {
+            text-align: left;
+            align-items: flex-start;
+        }
+
+    </style> 
+
 <!-- ========================= SECTION PAGETOP ========================= -->
-<section class="section-pagetop bg">
-<div class="container">
-	{% if 'search' in request.path%}
-	<h2 class="title-page">Search Results</h2>
-	{% else %}
-	<h2 class="title-page">Our Store</h2>
-	{% endif %}
-</div>
-</section>
+
+<style>
+	.pagetop-title {
+		padding: 40px 4%;
+		background-color: #000;
+		font-size: 1.8rem;
+		color: #fff;
+	}
+	.pagetop-title >h2 {
+		font-size: 2rem;
+		color: #be9e10;
+		font-weight: 600;
+	}
+	.pagetop-title >p {
+		font-size: 1rem;
+		color: #d7d7d7;
+		font-weight: 500;
+	}
+</style>
+
+
+<section class="section-content">
+	<section class="pagetop-title ">
+
+		{% if 'search' in request.path%}
+		<h2>Search Results</h2>
+		<p>Brouge our complete collection of premium men's cloathing's from top brands</p>
+		{% else %}
+		
+		<h2>Our Store</h2>
+		<p>Brouge our complete collection of premium men's cloathing's from top brands</p>
+		{% endif %}
+
+	</section>
 <!-- ========================= SECTION INTRO END// ========================= -->
 
 <!-- ========================= SECTION CONTENT ========================= -->
-<section class="section-content padding-y">
-<div class="container">
+
+<!-- Filter css -->
+    <style>
+        /* ===== FILTER SECTION ===== */
+        .filters-section {
+            background: #000;
+            padding: 40px 6%;
+        }
+
+        .filters-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* LEFT & RIGHT GROUPS */
+        .filters-left,
+        .filters-right {
+            display: flex !important;
+            align-items: center;
+            gap: 30px;
+            /* flex-wrap: wrap; */
+        }
+
+        /* ===== CUSTOM SELECT DESIGN ===== */
+        .custom-select {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #f2f2f2;
+            border-radius: 6px;
+            padding: 6px 10px;
+            min-width: 220px;
+        }
+
+        .custom-select select {
+			padding: 6px 10px;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            outline: none;
+            appearance: none;
+            width: 100%;
+            padding-left: 30px;
+            cursor: pointer;
+        }
+
+		.custom-select>select>option {
+			font-size: 16px;
+			width: 100%!important;
+
+		}
+
+        /* ICON LEFT */
+        .select-icon {
+            position: absolute;
+            left: 12px;
+            font-size: 20px;
+            color: #444;
+        }
+
+        /* CUSTOM DROPDOWN ARROW */
+        .custom-select::after {
+            content: "▼";
+            position: absolute;
+            right: 15px;
+            font-size: 12px;
+            color: #444;
+            pointer-events: none;
+        }
+
+        /* PRODUCT COUNT */
+        .product-count {
+            color: #aaa;
+            font-size: 16px;
+			display: flex !important;
+			gap: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .filters-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filters-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .custom-select {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .filters-left,
+            .filters-right {
+                width: 100%;
+                gap: 15px;
+            }
+        }
+
+    </style>
 
 	<!-- Filters Bar -->
-	<div class="filters-bar mb-5">
-		<div class="row align-items-center">
-			<div class="col-lg-12">
-				<div class="filters-container">
-					<!-- Left Side: Filters -->
-					<div class="filters-left">
-						<span class="filter-label"><b>{{ product_count }}</b> items found</span>
-						<div class="filters-controls d-flex gap-3 flex-wrap align-items-center">
-							<!-- Brand Filter Dropdown -->
-							{% if brands %}
-							<div class="filter-dropdown">
-								<select id="brandFilter" class="form-control">
-									<option value="">All Brands</option>
-									{% for brand in brands %}
-										<option value="{{ brand.id }}" {% if selected_brand.id == brand.id %}selected{% endif %}>
-											{{ brand.name }}
-										</option>
-									{% endfor %}
-								</select>
-							</div>
-							{% endif %}
-							
-							<!-- Child Category Filter Dropdown -->
-							{% if child_categories %}
-							<div class="filter-dropdown">
-								<select id="categoryFilter" class="form-control">
-									<option value="">All Products</option>
-									{% for child in child_categories %}
-										<option value="{{ child.slug }}" {% if child_category.slug == child.slug %}selected{% endif %}>
-											{{ child.name }}
-										</option>
-									{% endfor %}
-								</select>
-							</div>
-							{% endif %}
-						</div>
+	<section class="filters-section">
+		<div class="filters-wrapper">
+
+			<!-- Left Filters -->
+			<div class="filters-left">
+				{% if brands %}
+					<div class="custom-select">
+						<span class="select-icon"><i class="ri-equalizer-line"></i></span>
+						<select>
+							<option>All Brands</option>
+							{% for brand in brands %}
+								<option  value="{{ brand.id }}" {% if selected_brand.id == brand.id %}selected{% endif %}>
+									{{ brand.name }}
+								</option>
+							{% endfor %}
+						</select>
+					</div>
+				{% endif %}
+
+
+				<!-- Child Category Filter Dropdown -->
+				{% if child_categories %}
+
+					<div class="custom-select">
+						<span class="select-icon"><i class="ri-equalizer-line"></i></span>
+						<select>
+							<option>All Categories</option>
+							{% for category in child_categories %}
+								<option value="{{ category.id }}" {% if selected_category.id == category.id %}selected{% endif %}>
+									{{ category.name }}
+								</option>
+							{% endfor %}
+						</select>
 					</div>
 
-					<!-- Right Side: Sort By -->
-					<div class="filters-right">
-						{% if 'search' in request.path %}
-							<div class="sort-dropdown">
-								<select id="sortByFilter" class="form-control">
-									<option value="latest" {% if sort_by == 'latest' %}selected{% endif %}>Latest</option>
-									<option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
-									<option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
-								</select>
-							</div>
-						{% else %}
-							<div class="sort-dropdown">
-								<select id="sortByFilter" class="form-control">
-									<option value="latest" {% if sort_by == 'latest' %}selected{% endif %}>Latest</option>
-									<option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
-									<option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
-								</select>
-							</div>
-						{% endif %}
-					</div>
-				</div>
+				{% endif %}
 			</div>
+
+			<!-- Right Filters -->
+			<div class="filters-right">
+				{% if 'search' in request.path %}
+					<div class="custom-select">
+						<span class="select-icon"><i class="ri-equalizer-line"></i></span>
+						<select>
+							<option value="latest" {% if sort_by == 'latest' %}selected{% endif %}>Latest</option>
+							<option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+							<option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+						</select>
+					</div>
+				{% else %}
+					<div class="custom-select">
+						<span class="select-icon"><i class="ri-equalizer-line"></i></span>
+						<select>
+							<option value="latest" {% if sort_by == 'latest' %}selected{% endif %}>Latest</option>
+							<option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+							<option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+						</select>
+					</div>
+				{% endif %}
+
+				<span class="product-count"><b>{{ product_count }}</b> Products</span>
+			</div>
+
 		</div>
-	</div>
+	</section>
+
+
 
 	<!-- Products Grid -->
-	{% if products %}
-	<div class="products-container">
-		<div class="row">
-			{% for product in products %}
-			<div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-4 d-flex">
-				<div class="card w-100">
-					<div class="badge">HOT SALE</div>
-					<div class="tilt">
-						<div class="img">
-							<a href="{{ product.get_url }}" class="img-wrap">
+	<section class="section-name" style="background-color: #000;">
+		{% if products %}
+			<div class="card-collection">
+				{% for product in products %}
+					<div class="product-card">
+						
+						<div class="product-image">
+							<a href="{{ product.get_url }}">
 								<img src="{{ product.get_image_url }}">
 							</a>
 						</div>
-					</div>
-					<div class="info">
-						<h2 class="title"><a href="{{ product.get_url }}" class="title">{{ product.product_name|slice:":15"}}…</a></h2>
-						<p class="desc">{{ product.product_name|slice:":30"}}…</p>
-						<div class="feats">
-							{% if product.feature1 %}
-							<span class="feat">{{ product.feature1 }}</span>
-							{% endif %}
-							{% if product.feature2 %}
-							<span class="feat">{{ product.feature2 }}</span>
-							{% endif %}
-							{% if product.feature3 %}
-							<span class="feat">{{ product.feature3 }}</span>
-							{% endif %}
-						</div>
-						<div class="bottom">
-							<div class="price">
-								{% if product.old_price %}
-								<span class="old">Rs. {{ product.old_price }}</span>
-								{% endif %}
-								<span class="new">Rs. {{ product.price }}</span>
+						
+						
+						<div class="product-details">
+								<div class="rating-star mb-3">
+									
+									<i class="fa fa-star{% if product.averageReview < 0.5%}-o {% elif product.averageReview >= 0.5 and product.averageReview < 1 %}-half-o {% endif %}" aria-hidden="true"></i>
+									
+									<i class="fa fa-star{% if product.averageReview < 1.5%}-o {% elif product.averageReview >= 1.5 and product.averageReview < 2 %}-half-o {% endif %}" aria-hidden="true"></i>
+									
+									<i class="fa fa-star{% if product.averageReview < 2.5%}-o {% elif product.averageReview >= 2.5 and product.averageReview < 3 %}-half-o {% endif %}" aria-hidden="true"></i>
+									
+									<i class="fa fa-star{% if product.averageReview < 3.5%}-o {% elif product.averageReview >= 3.5 and product.averageReview < 4 %}-half-o {% endif %}" aria-hidden="true"></i>
+									
+									<i class="fa fa-star{% if product.averageReview < 4.5%}-o {% elif product.averageReview >= 4.5 and product.averageReview < 5 %}-half-o {% endif %}" aria-hidden="true"></i>
+								</div>
+
+							
+							<div class="product-title">
+								<span class="title-line1"><a href="{{ product.get_url }}">{{ product.product_name|slice:":15"}}…</a></span>
+								<span class="title-line2">Jacket</span>
 							</div>
-							<a href="{{ product.get_url }}" class="btnn">
-								<span>View Product</span>
-								<svg class="icon" width="20" height="20" viewBox="0 -960 960 960" fill="#e3e3e3" xmlns="http://www.w3.org/2000/svg">
-									<path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/>
-								</svg>
+
+							<div class="stock-status">
+								{% if product.stock <= 0 %}
+									<p class="text-danger">Out of Stock</p>
+								{% else %}
+									<p>In Stock</p>
+								{% endif %}
+
+							</div>
+							<div class="price-container">
+								
+								<span class="price-item">Rs.{{ product.price }}</span>
+								{% if product.old_price %}
+								<span class="price-item old">Rs.{{ product.old_price }}</span>
+								{% endif %}
+							</div>
+							<a href="{{ product.get_url }}" style="width: 100%; display: flex; justify-content: center; text-decoration: none;">
+								<button class="order-btn">VIEW NOW</button>
 							</a>
 						</div>
-						<div class="stock">
-							{% if product.stock <= 0 %}
-							<p class="text-danger">Out of Stock</p>
-							{% else %}
-							<p>In Stock</p>
-							{% endif %}
-						</div>
 					</div>
-					<div class="text-center">
-						<div class="rating-star mb-3">
-							<i class="fa fa-star{% if product.averageReview < 0.5%}-o {% elif product.averageReview >= 0.5 and product.averageReview < 1 %}-half-o {% endif %}" aria-hidden="true"></i>
-							<i class="fa fa-star{% if product.averageReview < 1.5%}-o {% elif product.averageReview >= 1.5 and product.averageReview < 2 %}-half-o {% endif %}" aria-hidden="true"></i>
-							<i class="fa fa-star{% if product.averageReview < 2.5%}-o {% elif product.averageReview >= 2.5 and product.averageReview < 3 %}-half-o {% endif %}" aria-hidden="true"></i>
-							<i class="fa fa-star{% if product.averageReview < 3.5%}-o {% elif product.averageReview >= 3.5 and product.averageReview < 4 %}-half-o {% endif %}" aria-hidden="true"></i>
-							<i class="fa fa-star{% if product.averageReview < 4.5%}-o {% elif product.averageReview >= 4.5 and product.averageReview < 5 %}-half-o {% endif %}" aria-hidden="true"></i>
-						</div>
-					</div>
-				</div>
+
+				{% endfor %}
+				
 			</div>
-			{% endfor %}
-		</div>
-	</div>
-	{% else %}
+		{% else %}
+	</section> 
+
+	
 	<div class="col-md-12">
 		{% if 'search' in request.path %}
 			{% if keyword %}
@@ -171,9 +582,9 @@
 		{% if products.has_other_pages %}
 		<ul class="pagination">
 			{% if products.has_previous%}
-			<li class="page-item"><a class="page-link" href="?page={{ products.previous_page_number }}{% if keyword %}&keyword={{ keyword }}{% endif %}{% if selected_brand %}&brand={{ selected_brand.id }}{% endif %}{% if child_category %}&child_category={{ child_category.slug }}{% endif %}{% if sort_by and sort_by != 'latest' %}&sort_by={{ sort_by }}{% endif %}">Previous</a></li>
+			<li class="page-item" ><a class="page-link" href="?page={{ products.previous_page_number }}{% if keyword %}&keyword={{ keyword }}{% endif %}{% if selected_brand %}&brand={{ selected_brand.id }}{% endif %}{% if child_category %}&child_category={{ child_category.slug }}{% endif %}{% if sort_by and sort_by != 'latest' %}&sort_by={{ sort_by }}{% endif %}">Previous</a></li>
 			{% else %}
-			<li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+			<li class="page-item disabled" ><a class="page-link" href="#">Previous</a></li>
 			{% endif %}
 			
 			{% for i in products.paginator.page_range %}
@@ -193,7 +604,7 @@
 		{% endif %}
 	</nav>
 
-</div>
+
 </section>
 <!-- ========================= SECTION CONTENT END// ========================= -->
 
@@ -215,7 +626,7 @@
 		display: flex;
 		align-items: center;
 		gap: 20px;
-		flex: 0 1 auto;
+		flex: 0;
 	}
 
 	.filters-right {
@@ -239,7 +650,7 @@
 
 	.filter-dropdown select,
 	.sort-dropdown select {
-		padding: 10px 15px;
+		padding: 5px 10px;
 		border: 1px solid #ddd;
 		border-radius: 8px;
 		background-color: #fff;
