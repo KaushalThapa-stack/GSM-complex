@@ -23,6 +23,8 @@ urlpatterns = [
     path('FAQ/', views.FAQ, name='FAQ'),
     path('privacy-policy/', views.privacy_policy, name='privacy_policy'),
     path('terms-conditions/', views.terms_conditions, name='terms_conditions'),
+    path('brand/', views.brand, name='brand'),
+
     # orders app removed from frontend routing (WhatsApp-only ordering)
 
     # sitemap

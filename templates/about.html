@@ -26,16 +26,16 @@
 
             <h2>Visit Socials</h2>
             <div class="social-icons">
-                <a href="#"><i class="ri-tiktok-fill"></i></a>
-                <a href="#"><i class="ri-instagram-fill"></i></a>
-                <a href="#"><i class="ri-facebook-fill"></i></a>
+                <a href="https://www.tiktok.com/@gsm_complex?fbclid=IwY2xjawP_iStleHRuA2FlbQIxMABicmlkETJ1cUYwbXJmajhSRXdra2p5c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvZBDMZVQk1QgTJbKuTjwTSn0KxZEvRc5f1LJjcevTHk8rK8OCOaCn4VWDZx_aem_9se3aAPRvjU_pj1JXM8LDQ" target="_blank"><i class="ri-tiktok-fill"></i></a>
+                <a href="#" target="_blank"><i class="ri-instagram-fill"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=100063766245466" target="_blank"><i class="ri-facebook-fill"></i></a>
             </div>
 
             <h2>Quick Links</h2>
             <ul class="quick-links">
-                <li><a href="#">Policies</a></li>
-                <li><a href="#">Terms and Conditions</a></li>
-                <li><a href="#">Frequently Asked Questions</a></li>
+                <li><a href="{% url 'privacy_policy' %}">Policies</a></li>
+                <li><a href="{% url 'terms_conditions' %}">Terms and Conditions</a></li>
+                <li><a href="{% url 'FAQ' %}">Frequently Asked Questions</a></li>
             </ul>
 
         </div>
@@ -132,7 +132,6 @@ body{
 }
 
 .quick-links a{
-    text-decoration:none;
     color:#aaa;
     transition:0.3s;
 }

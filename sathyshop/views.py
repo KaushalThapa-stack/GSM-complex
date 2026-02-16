@@ -45,6 +45,10 @@ def privacy_policy(request):
 def terms_conditions(request):
     return render(request, 'terms_conditions.html')
 
+def brand(request):
+    return render(request, 'brand.html')
+
+
 
 def custom_404(request, exception=None):
     return render(request, '404.html', status=404)

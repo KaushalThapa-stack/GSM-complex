@@ -1,0 +1,143 @@
+{% include 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+  
+  <style>
+        /* Reset */
+
+
+        /* Section */
+        .brands-section{
+            padding:70px 5%;
+            background:#000;
+        }
+
+        .container-brands{
+            max-width:1300px;
+            margin:auto;
+        }
+
+        /* Heading */
+        .section-header h2{
+            color:#c9a646;
+            font-size:28px;
+            font-weight:700;
+            letter-spacing:1px;
+        }
+
+        .subtitle{
+            color:#999;
+            margin-top:10px;
+            font-size:15px;
+        }
+
+        /* Grid */
+        .brands-grid{
+            margin-top:50px;
+            display:grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap:40px;
+        }
+
+        /* Card */
+        .brand-card{
+            position:relative;
+            background:#ffffff;
+            border-radius:3px;
+            height:200px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            transition:0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Hover effect */
+        .brand-card:hover{
+            transform:translateY(-5px);
+
+        }
+
+        .brand-card:hover img{
+            filter:grayscale(0%);
+        }
+
+        .brand-card:hover .product-count{
+            color:#c9a646;
+        }
+
+        /* Logo Image */
+        .brand-card img{
+            max-width:70%;
+            max-height:160px;
+            object-fit:contain;
+            filter:grayscale(100%);
+        }
+
+        /* Product count */
+        .product-count{
+            position:absolute;
+            bottom:2px;
+            left:0;
+            width:100%;
+            text-align:center;
+            font-size:18px;
+            color:#555;
+            font-weight:500;
+            z-index:5;   /* Higher z-index as you requested */
+        }
+
+        /* Tablet */
+        @media(max-width:992px){
+            .brands-grid{
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-count{
+                bottom: 0;
+            }
+        }
+
+        /* Mobile */
+        @media(max-width:576px){
+            .brands-grid{
+                grid-template-columns: 1fr;
+            }
+
+            .brand-card{
+                height:180px;
+            }
+
+            .product-count{
+                bottom: 0;
+            }
+        }
+
+
+    </style>
+
+<section class="brands-section">
+        <div class="container-brands">
+
+            <div class="section-header">
+                <h2>BRANDS WE CARRY</h2>
+                <p class="subtitle">
+                    We got multiple brands for you to best fit your vibe and style.
+                </p>
+            </div>
+
+            <div class="brands-grid">
+
+                <!-- Card 1 -->
+                <div class="brand-card">
+                    <img src="{% static 'images/28.png' %}" alt="Nike">
+                    <p class="product-count">36 Products</p>
+                </div>
+            </div>
+        </div>
+</section>
+
+{% endblock %}

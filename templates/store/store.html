@@ -122,17 +122,19 @@
         .title-line1 a {
             text-decoration: none;
             display: block;
-            font-size: 2rem;
-            font-weight: 600;
+            font-size: 1.5rem;
+            font-weight: 300;
             color: #fff;
+            font-family: 'Poppins', sans-serif !important;
         }
 
         .title-line2 {
             display: block;
             font-size: 1rem;
-            font-weight: 500;
+            font-weight: 300;
             color: #fff;
             margin-top: 8px;
+            font-family: 'Poppins', sans-serif !important;
         }
 
         /* stock status */
@@ -181,14 +183,13 @@
 
          a .order-btn {
             align-items: center!important;
-            background: #caae0c;
+            background: #d7b80b;
             color: white;
             font-weight: 600;
             font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 2.5px;
-            padding: 0.8rem 6.7rem;
-            border-radius: 5px;
+            padding: 0.6rem 6.7rem;
             border: none;
             width: fit-content;
             margin: 0.8rem auto 0.2rem auto!important;  /* THIS centers it */
@@ -306,14 +307,13 @@
 </style>
 
 
-<section class="section-content">
+<section class="section-content" style="background-color: #000;">
 	<section class="pagetop-title ">
 
 		{% if 'search' in request.path%}
 		<h2>Search Results</h2>
 		<p>Brouge our complete collection of premium men's cloathing's from top brands</p>
 		{% else %}
-		
 		<h2>Our Store</h2>
 		<p>Brouge our complete collection of premium men's cloathing's from top brands</p>
 		{% endif %}
@@ -328,7 +328,7 @@
         /* ===== FILTER SECTION ===== */
         .filters-section {
             background: #000;
-            padding: 40px 6%;
+            padding: 40px 4%;
         }
 
         .filters-wrapper {
@@ -562,17 +562,17 @@
 	</section> 
 
 	
-	<div class="col-md-12">
+	<div style="background-color: #000; height: 150px;" class="col-md-12">
 		{% if 'search' in request.path %}
 			{% if keyword %}
-				<h2>No products found for "{{ keyword }}"</h2>
-				<p>Try searching with different keywords or browse our store.</p>
+				<h2 style="color: #fff;">No products found for "{{ keyword }}"</h2>
+				<p style="color: #fff;">Try searching with different keywords or browse our store.</p>
 			{% else %}
-				<h2>Please enter a search term</h2>
-				<p>Use the search box to find products by name, description, category, or brand.</p>
+				<h2 style="color: #fff;">Please enter a search term</h2>
+				<p style="color: #fff;">Use the search box to find products by name, description, category, or brand.</p>
 			{% endif %}
 		{% else %}
-			<h2>No products found</h2>
+			<h2 style="color: #fff;">No products found</h2>
 		{% endif %}
 	</div>
 	{% endif %}
@@ -580,7 +580,7 @@
 	<!-- Pagination -->
 	<nav class="mt-4 justify-content-center" aria-label="Page navigation sample">
 		{% if products.has_other_pages %}
-		<ul class="pagination">
+		<ul style="text-align: center; justify-content: center; margin: 2%;" class="pagination">
 			{% if products.has_previous%}
 			<li class="page-item" ><a class="page-link" href="?page={{ products.previous_page_number }}{% if keyword %}&keyword={{ keyword }}{% endif %}{% if selected_brand %}&brand={{ selected_brand.id }}{% endif %}{% if child_category %}&child_category={{ child_category.slug }}{% endif %}{% if sort_by and sort_by != 'latest' %}&sort_by={{ sort_by }}{% endif %}">Previous</a></li>
 			{% else %}
