@@ -25,28 +25,24 @@ class ChildCategoryAdminForm(forms.ModelForm):
         model = ChildCategory
         fields = ['name', 'slug', 'parent', 'description', 'size_config']
         widgets = {
-            'size_config': forms.Textarea(attrs={'rows': 6, 'cols': 60})
+            'size_config': forms.Textarea(attrs={'rows': 10, 'cols': 100, 'style': 'font-size: 13px;'})
         }
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         
-        # Add help text
-        self.fields['size_config'].help_text = '''
-Enter size configuration as JSON based on parent category:
-
-Upper: {"sizes": ["S", "M", "L", "XL", "2XL", "3XL"]}
-
-Lower: {"lower_sizes": ["28", "29", "30", "31", "32", "34", "36"]}
-
-Shoes: {"shoe_sizes": ["39", "40", "41", "42", "43"]}
-
-Combos (REQUIRED): {
-  "upper_sizes": ["S", "M", "L", "XL", "2XL", "3XL"],
-  "lower_sizes": ["28", "29", "30", "31", "32", "34", "36"],
-  "shoe_sizes": ["39", "40", "41", "42", "43"]
-}
-        '''
+        self.fields['size_config'].help_text = (
+            '<div style="font-size: 13px; line-height: 1.5;">'
+            'Enter size configuration as JSON based on parent category:<br><br>'
+            'Upper: <code>{"sizes": ["S", "M", "L", "XL", "2XL", "3XL"]}</code><br><br>'
+            'Lower: <code>{"lower_sizes": ["28", "29", "30", "31", "32", "34", "36"]}</code><br><br>'
+            'Shoes: <code>{"shoe_sizes": ["39", "40", "41", "42", "43"]}</code><br><br>'
+            'Combos (REQUIRED):<br>'
+            '<code>{ "upper_sizes": ["S", "M", "L", "XL", "2XL", "3XL"], '
+            '"lower_sizes": ["28", "29", "30", "31", "32", "34", "36"], '
+            '"shoe_sizes": ["39", "40", "41", "42", "43"] }</code>'
+            '</div>'
+        )
         
         # Convert dict to JSON string for display
         if self.instance and self.instance.size_config:

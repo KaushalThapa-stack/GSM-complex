@@ -1,60 +1,40 @@
 from django.contrib import admin
 from .models import Order,OrderProduct
 
-# Register your models here.
 
-class OrderProductInline(admin.TabularInline):
-    model = OrderProduct
-    readonly_fields = ('user', 'product' , 'quantity' , 'product_price' , 'ordered', 'phone')
-    extra = 0
+class HiddenOrderAdmin(admin.ModelAdmin):
+    def has_module_permission(self, request):
+        return False
 
-class OrderAdmin(admin.ModelAdmin):
-    list_display = ('order_number','full_name','email','phone','city','order_total','tax','status','is_ordered','created_at')
-    list_filter = ('status','is_ordered')
-    search_fields = ('order_number','first_name','last_name','email','phone')
-    list_per_page = 20
-    actions = ['mark_ordered', 'mark_completed']
-    inlines = [OrderProductInline]
+    def has_view_permission(self, request, obj=None):
+        return False
 
-    def mark_ordered(self, request, queryset):
-        queryset.update(status='Accepted')
-    mark_ordered.short_description = 'Move selected to Ordered'
+    def has_add_permission(self, request):
+        return False
 
-    def mark_completed(self, request, queryset):
-        queryset.update(status='Completed')
-    mark_completed.short_description = 'Move selected to Completed'
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
-admin.site.register(Order,OrderAdmin)
+class HiddenOrderProductAdmin(admin.ModelAdmin):
+    def has_module_permission(self, request):
+        return False
 
-class DeliveryStatusFilter(admin.SimpleListFilter):
-    title = 'delivery status'
-    parameter_name = 'delivery_status'
+    def has_view_permission(self, request, obj=None):
+        return False
 
-    def lookups(self, request, model_admin):
-        return (
-            ('ordered', 'Ordered'),
-            ('completed', 'Completed'),
-        )
+    def has_add_permission(self, request):
+        return False
 
-    def queryset(self, request, queryset):
-        value = self.value()
-        if value == 'ordered':
-            return queryset.filter(order__status__in=['New','Accepted'])
-        if value == 'completed':
-            return queryset.filter(order__status='Completed')
-        return queryset
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
-class OrderProductAdmin(admin.ModelAdmin):
-    list_display = ('order','product','quantity','product_price','ordered','phone','order_status','delivery_status','created_at')
-    list_filter = ('ordered','order__status', DeliveryStatusFilter)
-    list_editable = ('ordered',)
-
-    def order_status(self, obj):
-        return obj.order.status
-
-    def delivery_status(self, obj):
-        return 'Completed' if obj.order.status == 'Completed' else 'Ordered'
-
-admin.site.register(OrderProduct, OrderProductAdmin)
+admin.site.register(Order, HiddenOrderAdmin)
+admin.site.register(OrderProduct, HiddenOrderProductAdmin)

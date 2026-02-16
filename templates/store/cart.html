@@ -3,13 +3,13 @@
 
 {% block content %}
 
-<section class="section-content padding-y bg">
+<section class="section-content padding-y " style="background: #000 !important; height: 100vh;">
     <div class="container">
     
     <!-- ============================ COMPONENT 1 ================================= -->
     {% if not cart_items %}
      <div class="text-center py-5">
-        <h1>Your cart is empty</h1>
+        <h1 style="color: #fff!important;">Your cart is empty</h1>
         <a href="{% url 'store' %}" class="btn btn-primary">Continue Shopping</a>
      </div>
      {% else %}

@@ -1,4 +1,4 @@
-{% include 'base.html' %}
+{% extends 'base.html' %}
 
 {% load static %}
 
@@ -130,12 +130,16 @@
             </div>
 
             <div class="brands-grid">
-
-                <!-- Card 1 -->
-                <div class="brand-card">
-                    <img src="{% static 'images/28.png' %}" alt="Nike">
-                    <p class="product-count">36 Products</p>
-                </div>
+                {% for brand in brands %}
+                    <a href="{% url 'store' %}?brand={{ brand.id }}" style="text-decoration: none; color: inherit;">
+                        <div class="brand-card">
+                            <img src="{{ brand.logo.url }}" alt="{{ brand.name }}">
+                            <p class="product-count">
+                                {{ brand.product_count }} Products
+                            </p>
+                        </div>
+                    </a>
+                {% endfor %}
             </div>
         </div>
 </section>

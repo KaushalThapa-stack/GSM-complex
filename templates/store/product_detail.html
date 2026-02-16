@@ -29,7 +29,7 @@
       --v1-200-radius:18px;
     }
     *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--v1-100-bg);color:var(--v1-120-text)}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#000!important;color:#fff!important;}
     .v1-wrap-100{max-width:1120px;margin:20px auto;padding:0 10px}
     .v1-product-101{display:grid;grid-template-columns:600px 1fr;gap:32px;align-items:start}
     
@@ -40,7 +40,9 @@
 
     /* left gallery */
     .v1-gallery-110{display:grid;grid-template-columns:110px 1fr;gap:15px}
-    .v1-thumbs-130{display:grid;gap:7px}
+    .v1-thumbs-container{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .v1-thumbs-130{display:flex;flex-direction:column;gap:8px}
+    #thumbs-container{overflow-y:auto;max-height:420px;padding-right:6px}
     .v1-thumb-131{height:110px;width:110px;border-radius:14px;background:#ddd;box-shadow:var(--v1-190-shadow);border:1px solid var(--v1-180-border)}
     /* Thumbnails should look clickable */
     .v1-thumb-131 {
@@ -85,14 +87,14 @@
     /* right details */
     .v1-details-200{padding-top:4px}
     .v1-title-201{font-size:40px;line-height:1.1;margin:0 0 8px;font-weight:800}
-    .v1-sub-202{color:var(--v1-130-sub);font-size:14px;margin-bottom:18px}
+    .v1-sub-202{color:#ffffffe9;font-size:14px;margin-bottom:18px}
 
     .v1-price-210{display:flex;align-items:baseline;gap:14px;margin:6px 0 4px}
     .v1-price-now-211{font-size:22px;font-weight:700}
     .v1-price-sale-212{font-size:14px;color:var(--v1-130-sub)}
     .v1-price-strike-213{position:relative}
     .v1-price-strike-213::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#000;opacity:.35;transform:rotate(-5deg)}
-    .v1-tax-214{font-size:12px;color:var(--v1-130-sub);margin-top:2px}
+    .v1-tax-214{font-size:12px;color:#ffffffe9;margin-top:2px}
 
     .v1-stars-220{display:flex;align-items:center;gap:8px;margin:10px 0 16px}
     .v1-stars-220 .rating-star{display:flex;flex-direction:row;margin-right:5px}
@@ -186,20 +188,23 @@
     .v1-btn-ico-264{width:25px;height:25px}
 
     /* card wrapper look */
-    .v1-details-card-270{background:var(--v1-110-card);border:1px solid var(--v1-180-border);border-radius:var(--v1-200-radius);padding:18px 20px;display:flex;gap:14px;align-items:center;width:100%;max-width:450px}
+    #thumbs-container::-webkit-scrollbar{display:none}
+    .v1-details-card-270{background:#202020 !important;border:1px solid var(--v1-180-border);border-radius:var(--v1-200-radius);padding:18px 5px;display:flex;gap:14px;align-items:center;width:100%;max-width:450px}
 
     /* responsiveness */
     @media (max-width: 1200px){
       .v1-product-101{grid-template-columns:1fr}
       .v1-title-201{font-size:32px}
       .v1-gallery-110{grid-template-columns:1fr}
-      .v1-thumbs-130{order:2;grid-template-columns:repeat(4,1fr)}
+      .v1-thumbs-130{order:2}
+      .v1-thumbs-130{flex-direction:row;flex-wrap:nowrap;gap:5px}
       .v1-thumb-131{height:90px;width:90px}
       .v1-hero-120{min-height:420px}
       .v1-details-card-270{max-width:100%}
       .v1-wrap-100{padding:0 15px}
       .v1-cta-260{flex-direction:column}
       .v1-btn-261{width:100%}
+      .v1-thumbs-container{order:2;flex-direction:row;align-items:center;justify-content:center}
     }
     
     @media (max-width: 768px){
@@ -207,8 +212,11 @@
       .v1-title-201{font-size:26px;line-height:1.2}
       .v1-sub-202{font-size:13px}
       .v1-price-now-211{font-size:20px}
-      .v1-gallery-110{grid-template-columns:1fr}
-      .v1-thumbs-130{grid-template-columns:repeat(4,1fr);gap:5px}
+      .v1-gallery-110{display:flex;flex-direction:column;gap:10px}
+      .v1-hero-120{order:1}
+      .v1-thumbs-container{order:2;flex-direction:row;align-items:center;justify-content:center}
+      .v1-thumbs-130{flex-direction:row;flex-wrap:nowrap;gap:5px}
+      #thumbs-container{overflow-x:auto;overflow-y:hidden;max-height:none}
       .v1-thumb-131{height:70px;width:70px}
       .v1-hero-120{min-height:350px}
       .v1-hero-hrs-123 .v1-num-124{font-size:100px}
@@ -229,8 +237,9 @@
       .v1-sub-202{font-size:12px;margin-bottom:12px}
       .v1-price-now-211{font-size:18px}
       .v1-price-sale-212{font-size:12px}
-      .v1-gallery-110{grid-template-columns:1fr;gap:10px}
-      .v1-thumbs-130{grid-template-columns:repeat(4,1fr);gap:4px;order:2}
+      .v1-gallery-110{display:flex;flex-direction:column;gap:8px}
+      .v1-thumbs-container{order:2;flex-direction:row;align-items:center;justify-content:center}
+      .v1-thumbs-130{flex-direction:row;flex-wrap:nowrap;gap:4px}
       .v1-thumb-131{height:60px;width:60px}
       .v1-hero-120{min-height:300px}
       .v1-hero-badge-122{left:8px;top:10px;font-size:12px}
@@ -248,6 +257,8 @@
       .v1-btn-261{font-size:13px;padding:10px 16px;gap:6px}
       .v1-btn-ico-264{width:20px;height:20px}
       .v1-cta-260{gap:8px;flex-direction:column}
+      
+      
       .container220{padding:0}
     }
   </style>
@@ -257,10 +268,10 @@
     <section class="v1-product-101">
       {% if single_product %}
       <!-- Left: Gallery -->
-      <div class="v1-gallery-110">
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="v1-gallery-110">
+        <div class="v1-thumbs-container">
           <button id="thumb-up" type="button" style="background:#fff;border:1px solid var(--v1-180-border);border-radius:6px;padding:6px;cursor:pointer">▲</button>
-          <div id="thumbs-container" class="v1-thumbs-130" style="overflow-y:auto;max-height:420px;display:flex;flex-direction:column;gap:8px;padding-right:6px">
+          <div id="thumbs-container" class="v1-thumbs-130">
             {# product images (fallback if no ProductImage instances) #}
             {% if single_product.product_images.exists %}
               {% for img in single_product.product_images.all %}
@@ -300,8 +311,8 @@
 
             <!-- Upper Product Size Selector (button UI) -->
             {% if single_product.is_upper %}
-            <div style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;">
-              <h5 style="margin-bottom: 12px;">Size</h5>
+            <div style="margin: 20px 0; padding: 15px; background: #202020 !important; border-radius: 8px;">
+              <h5 style="margin-bottom: 12px; color: #fff!important;">Size</h5>
               <div class="size-group" data-group="upper" data-default="{{ single_product.combo_size_config.default_upper|default_if_none:'' }}">
                 {% for size in single_product.get_available_sizes %}
                   <button type="button" class="v1-size-btn" data-size="{{ size }}">{{ size }}</button>
@@ -313,8 +324,8 @@
 
             <!-- Lower Product Size Selector (button UI) -->
             {% if single_product.is_lower %}
-            <div style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;">
-              <h5 style="margin-bottom: 12px;">Size</h5>
+            <div style="margin: 20px 0; padding: 15px; background: #202020 !important; border-radius: 8px;">
+              <h5 style="margin-bottom: 12px; color: #fff!important;">Size</h5>
               <div class="size-group" data-group="lower" data-default="{{ single_product.combo_size_config.default_lower|default_if_none:'' }}">
                 {% for size in single_product.get_available_sizes %}
                   <button type="button" class="v1-size-btn" data-size="{{ size }}">{{ size }}</button>
@@ -326,8 +337,8 @@
 
             <!-- Shoes Product Size Selector (button UI) -->
             {% if single_product.is_shoes %}
-            <div style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;">
-              <h5 style="margin-bottom: 12px;">Size</h5>
+            <div style="margin: 20px 0; padding: 15px; background: #202020 !important; border-radius: 8px;">
+              <h5 style="margin-bottom: 12px; color: #fff!important;">Size</h5>
               <div class="size-group" data-group="shoes" data-default="{{ single_product.combo_size_config.default_shoe|default_if_none:'' }}">
                 {% for size in single_product.get_available_sizes %}
                   <button type="button" class="v1-size-btn" data-size="{{ size }}">{{ size }}</button>
@@ -339,8 +350,8 @@
 
             <!-- Combo Size Selectors (if product is combo) -->
             {% if single_product.is_combo %}
-            <div style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;">
-              <h5 style="margin-bottom: 12px;">Size</h5>
+            <div style="margin: 20px 0; padding: 15px; background: #202020 !important; border-radius: 8px;">
+              <h5 style="margin-bottom: 12px; color: #fff!important;">Size</h5>
               
               <!-- Upper Size Selector -->
               <div style="margin-bottom: 15px;">
@@ -400,28 +411,11 @@
 
             <!-- <div class="v1-min-240">Minimum Order : 45 Units</div> -->
 
-            <div class="v1-feats-250">
-              {% if single_product %}
-              <div class="v1-feat-251">
-                <p class="v1-ico-252">{{ single_product.feature1 }}</p>
-              </div>
-              {% endif %}
-              {% if single_product.feature2 %}
-              <div class="v1-feat-251">
-                <p class="v1-ico-252">{{ single_product.feature2 }}</p>
-              </div>
-              {% endif %}
-              {% if single_product.feature3 %}
-              <div class="v1-feat-251">
-                <p class="v1-ico-252">{{ single_product.feature3 }}</p>
-              </div>
-              {% endif %}
-            </div>
-
+ 
             <!-- Quantity Selector (above buttons) -->
             {% if single_product.stock > 0 %}
-            <div style="margin: 20px 0; padding: 15px; background: #f5f5f5; border-radius: 8px; display: flex; align-items: center; gap: 15px;">
-              <label style="font-weight: 600; margin: 0;">Quantity:</label>
+            <div style="margin: 20px 0; padding: 15px; background: #202020 !important; border-radius: 8px; display: flex; align-items: center; gap: 15px;">
+              <label style="font-weight: 600; margin: 0; color: #fff!important;">Quantity:</label>
               <div style="display:flex;align-items:center;gap:10px;">
                 <button type="button" id="qty-minus" class="btn btn-sm btn-outline-secondary" style="min-width:36px;padding:6px">−</button>
                 <input type="number" id="qty-input" name="quantity" value="1" min="1" max="{{ single_product.stock }}" style="width:50px;text-align:center;padding:6px;border:1px solid #ddd;border-radius:4px">
@@ -437,9 +431,7 @@
               <!-- Add to cart -->
                 <button class="v1-btn-261 v1-btn-blue-262" type="submit">
                   <!-- Shopping cart icon -->
-                  <svg class="v1-btn-ico-264" xmlns="http://www.w3.org/2000/svg" height="24" width="24" fill="#E3E3E3">
-                    <path d="M7 18q-.825 0-1.412-.587Q5 16.825 5 16t.588-1.413Q6.175 14 7 14t1.413.587Q9 15.175 9 16t-.587 1.413Q7.825 18 7 18Zm10 0q-.825 0-1.412-.587Q15 16.825 15 16t.588-1.413Q16.175 14 17 14t1.413.587Q19 15.175 19 16t-.587 1.413Q17.825 18 17 18ZM7 6.6l1.45 2.9h7.95l2.7-5.4H7ZM5.15 4h15.7q.45 0 .65.388.2.387-.05.787l-3.6 7.25q-.275.525-.75.85-.475.325-1.1.325H8.1l-.75 1.4h10.85v1.5H6q-.675 0-1.013-.6-.337-.6 0-1.2L6.3 11l-2.75-5.5h1.6L7 6.6Z"/>
-                  </svg>
+                  <i class="ri-shopping-cart-line" height="30" width="30" fill="#E3E3E3"></i>
                   Add to Cart
                 </button>
 
@@ -532,9 +524,9 @@
     </div> <!-- row.// -->
 
     <!-- Random Products Section -->
-    <section class="py-5 bg-light">
+    <section class="py-5" style="background: #202020 !important;">
       <div class="container">
-        <h3 class="text-center mb-4">You Might Also Like</h3>
+        <h3 class="text-center mb-4" style="color: #fff!important;">You Might Also Like</h3>  
         <style>
           .random-products-row {
             display: flex;
@@ -603,7 +595,7 @@
           <div class="random-product-col">
             <div class="card h-100">
               <a href="{{ product.get_url }}">
-                <img src="{{ product.get_image_url }}" class="card-img-top" alt="{{ product.product_name }}">
+                <img  src="{{ product.get_image_url }}" class="card-img-top" alt="{{ product.product_name }}">
               </a>
               <div class="card-body text-center">
                 <h6 class="card-title">
@@ -642,6 +634,28 @@
 
     let activeThumbSrc = mainImg.src;
 
+    const isHorizontalThumbs = () => window.innerWidth <= 768;
+
+    function scrollThumbs(direction){
+      if (!thumbsContainer) return;
+      if (isHorizontalThumbs()){
+        thumbsContainer.scrollBy({left: direction * 120, behavior:'smooth'});
+      } else {
+        thumbsContainer.scrollBy({top: direction * 120, behavior:'smooth'});
+      }
+    }
+
+    function updateThumbArrows(){
+      if (!thumbUp || !thumbDown) return;
+      if (isHorizontalThumbs()){
+        thumbUp.textContent = '◀';
+        thumbDown.textContent = '▶';
+      } else {
+        thumbUp.textContent = '▲';
+        thumbDown.textContent = '▼';
+      }
+    }
+
     function bindThumbEvents(){
       const thumbs = thumbsContainer.querySelectorAll('.v1-thumb-131');
       thumbs.forEach(thumb => {
@@ -664,10 +678,12 @@
 
     // initial bind
     bindThumbEvents();
+    updateThumbArrows();
 
     // scroll buttons
-    if(thumbUp){ thumbUp.addEventListener('click', () => { thumbsContainer.scrollBy({top:-120, behavior:'smooth'}) }); }
-    if(thumbDown){ thumbDown.addEventListener('click', () => { thumbsContainer.scrollBy({top:120, behavior:'smooth'}) }); }
+    if(thumbUp){ thumbUp.addEventListener('click', () => { scrollThumbs(-1) }); }
+    if(thumbDown){ thumbDown.addEventListener('click', () => { scrollThumbs(1) }); }
+    window.addEventListener('resize', updateThumbArrows);
 
     // variation image selection (all images shown directly)
     const variationThumbs = document.querySelectorAll('.variation-thumb');

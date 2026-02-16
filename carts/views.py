@@ -1,4 +1,4 @@
-﻿from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404
 from urllib.parse import quote as urlquote
 from django.conf import settings
 from store.models import Product
@@ -153,7 +153,7 @@ def cart(request):
         lines.append('')
         lines.append(f"GRAND TOTAL: {total}")
         msg = '\n'.join(lines)
-        owner = getattr(settings, 'OWNER_PHONE', '9779848421050')
+        owner = getattr(settings, 'OWNER_PHONE', '9779868411235')
         wa_url = f"https://wa.me/{owner}?text={urlquote(msg)}"
         context['place_order_whatsapp'] = wa_url
     else:

@@ -58,12 +58,6 @@ class Product(models.Model):
     created_date = models.DateTimeField(auto_now_add=True)
     modified_at  = models.DateTimeField(auto_now=True)
 
-    @property
-    def features(self):
-        """Return max 3 non-empty features"""
-        all_features = [self.feature1, self.feature2, self.feature3, self.feature4, self.feature5]
-        return [f for f in all_features if f][:3]
-
     def get_url(self):
         if self.child_category:
             return reverse('product_detail', args=[self.child_category.parent.slug, self.slug])

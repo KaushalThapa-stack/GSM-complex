@@ -1,11 +1,10 @@
 from django.shortcuts import render
-import random
-from store.models import Product
+from django.db.models import Count
+from store.models import Product, Brand
 from slider.models import SliderImage
 
 def home(request):
-    all_products = list(Product.objects.all().filter(is_available = True))
-    products = random.sample(all_products, min(len(all_products), 12))
+    products = Product.objects.filter(is_available=True).order_by('-created_date')[:8]
     # Only include slider images with existing files to avoid blank slides
     valid_slider_images = []
     for si in SliderImage.objects.all():
@@ -46,7 +45,11 @@ def terms_conditions(request):
     return render(request, 'terms_conditions.html')
 
 def brand(request):
-    return render(request, 'brand.html')
+    brands = Brand.objects.annotate(product_count=Count('product'))
+    context = {
+        'brands': brands,
+    }
+    return render(request, 'brand.html', context)
 
 
 

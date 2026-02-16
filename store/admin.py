@@ -63,8 +63,8 @@ class ProductAdminForm(forms.ModelForm):
         model = Product
         fields = '__all__'
         widgets = {
-            'combo_size_config': forms.Textarea(attrs={'rows': 4, 'cols': 60}),
-            'selected_sizes': forms.Textarea(attrs={'rows': 4, 'cols': 60})
+            'combo_size_config': forms.Textarea(attrs={'rows': 8, 'cols': 100, 'style': 'font-size: 13px;'}),
+            'selected_sizes': forms.Textarea(attrs={'rows': 8, 'cols': 100, 'style': 'font-size: 13px;'})
         }
     
     def __init__(self, *args, **kwargs):
@@ -76,29 +76,21 @@ class ProductAdminForm(forms.ModelForm):
             cat = instance.child_category
             parent_key = cat.parent.key
             
-            # Add help text based on parent category type
-            if parent_key == 'upper':
-                available_sizes = cat.get_sizes()
-                self.fields['selected_sizes'].help_text = f'Upper sizes from category: {available_sizes}. Enter as JSON: {{"sizes": ["S", "M", "L"]}}'
-            elif parent_key == 'lower':
-                available_sizes = cat.get_lower_sizes()
-                self.fields['selected_sizes'].help_text = f'Lower sizes from category: {available_sizes}. Enter as JSON: {{"lower_sizes": ["28", "30", "32"]}}'
-            elif parent_key == 'shoes':
-                available_sizes = cat.get_shoe_sizes()
-                self.fields['selected_sizes'].help_text = f'Shoe sizes from category: {available_sizes}. Enter as JSON: {{"shoe_sizes": ["39", "40", "41"]}}'
-            elif parent_key == 'combos':
-                upper_sizes = cat.get_upper_sizes()
-                lower_sizes = cat.get_combo_lower_sizes()
-                shoe_sizes = cat.get_combo_shoe_sizes() if cat.has_shoe_sizes() else []
-                help_text = f'''Combo sizes to assign to this product. Available:
-Upper: {upper_sizes}
-Lower: {lower_sizes}
-Shoe: {shoe_sizes if shoe_sizes else "Not configured"}
+            base_help = (
+                '<div style="font-size: 13px; line-height: 1.5;">'
+                'Enter size configuration as JSON based on parent category:<br><br>'
+                'Upper: <code>{"sizes": ["S", "M", "L", "XL", "2XL", "3XL"]}</code><br><br>'
+                'Lower: <code>{"lower_sizes": ["28", "29", "30", "31", "32", "34", "36"]}</code><br><br>'
+                'Shoes: <code>{"shoe_sizes": ["39", "40", "41", "42", "43"]}</code><br><br>'
+                'Combos (REQUIRED):<br>'
+                '<code>{ "upper_sizes": ["S", "M", "L", "XL", "2XL", "3XL"], '
+                '"lower_sizes": ["28", "29", "30", "31", "32", "34", "36"], '
+                '"shoe_sizes": ["39", "40", "41", "42", "43"] }</code>'
+                '</div>'
+            )
 
-Enter as JSON:
-{{"upper_sizes": ["S", "M"], "lower_sizes": ["28", "30"]}}
-'''
-                self.fields['selected_sizes'].help_text = help_text
+            self.fields['selected_sizes'].help_text = base_help
+            self.fields['combo_size_config'].help_text = base_help
             
             # Convert instance data for display
             if instance and instance.selected_sizes:
@@ -237,10 +229,6 @@ class ProductAdmin(admin.ModelAdmin):
         ('Images', {
             'fields': (),
             'description': 'Upload exactly 4 product images (1 additional optional) using the Product Images inline below.'
-        }),
-        ('Features', {
-            'fields': ('feature1', 'feature2', 'feature3', 'feature4', 'feature5'),
-            'description': 'At least 2 features required'
         }),
         ('Size Configuration', {
             'fields': ('selected_sizes', 'combo_size_config'),
